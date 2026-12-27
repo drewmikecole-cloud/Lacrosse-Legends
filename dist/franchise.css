@@ -1,0 +1,255 @@
+#front-office { position: relative; margin-top: 12px; }
+#menu-art { display: none; }
+.front-heading { margin: 6px 0 13px; }
+.front-heading h1 { margin: 0; font: clamp(23px,5vw,46px)/1.16 var(--pixel); letter-spacing: -.016em; color: var(--ink); }
+.franchise-launch { min-width: min(230px,100%); }
+#franchise-back,#return-menu,#career-settings { font-size: 10px; min-height: 37px; padding: 5px 8px; }
+.slot-list { display: grid; gap: 8px; }
+.save-card { display: flex; align-items: center; justify-content: space-between; min-width: 0; gap: 9px; padding: 10px; background: var(--panel); border: 2px solid var(--line); box-shadow: inset 0 3px #243a46; }
+.save-card>.club-logo { width: 44px; height: 44px; flex: 0 0 44px; }
+.save-info { min-width: 0; flex: 1; }
+.save-info h2 { margin: 0; overflow-wrap: anywhere; font: clamp(14px,3.3vw,21px)/1.12 var(--pixel); }
+.save-info p { margin: 3px 0 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.save-info .kicker { margin: 0 0 3px; font-size: 10px; color: var(--mint); }
+.save-actions { display: flex; align-items: center; gap: 4px; }
+.save-card button { padding: 5px 8px; min-height: 39px; font-size: 11px; }
+.save-card .slot-clear { font-size: 9px; }
+#coach-form { display: grid; align-items: start; justify-items: start; gap: 8px; }
+#coach-form label { color: var(--muted); font-size: 14px; }
+#coach-form input { width: min(340px,100%); min-height: 44px; border-radius: 0; border: 2px solid #5b7a7a; background: #182c36; color: var(--ink); padding: 8px; font: 16px system-ui,sans-serif; }
+#coach-form input:focus { outline: 2px solid var(--mint); outline-offset: 2px; }
+#front-office[data-page=team] #franchise-panel { width:min(100%,780px); margin-inline:auto; }
+.franchise-team-options { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); align-items:center; gap:4px 8px; margin-bottom:6px; }
+.franchise-team-options .league-pick { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; }
+.franchise-team-options .league-pick button { min-width:0; padding-inline:2px; white-space:nowrap; font-size:clamp(9px,1.5vw,11px); }
+.franchise-team-mode-slot { display:grid; align-items:center; min-width:0; min-block-size:var(--menu-control); }
+.franchise-team-mode-slot .roster-note { margin:0; line-height:1.2; font-size:clamp(9px,1.5vw,11px); text-align:center; }
+.franchise-team-footer { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5px; }
+.franchise-team-footer .take-over { justify-self:end; width:min(100%,186px); min-height:32px; margin:0; padding:4px; font-size:clamp(8px,1.55vw,11px); white-space:nowrap; }
+.franchise-team-footer .lobby-pager > span { white-space:nowrap; font-size:clamp(8px,1.4vw,11px); }
+.franchise-team-footer .lobby-pager { justify-self:start; width:min(100%,186px); display:grid; grid-template-columns:minmax(0,1fr) 32% minmax(0,1fr); text-align:center; gap:3px; }
+.franchise-team-style { display:flex; align-items:center; gap:4px; min-block-size:22px; }
+.franchise-team-style .quiet { min-height:21px; padding:2px 5px; font-size:9px; }
+.franchise-team-style .club-play-style { margin:0; }
+#front-office .franchise-setup-grid { grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:clamp(42px,15dvh,78px); }
+#front-office .franchise-setup-grid > button {
+ position:relative; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center;
+ justify-content:start; gap:5px; min-height:0; min-width:0; padding:3px 5px; text-align:left;
+ font-size:clamp(9px,1.55vw,12px); line-height:1.16;
+}
+.franchise-setup-grid .club-logo { width:clamp(24px,7.7dvh,38px); height:clamp(24px,7.7dvh,38px); }
+.franchise-team-label { display:grid; gap:3px; min-width:0; }
+.franchise-setup-grid button .franchise-team-label > * { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.franchise-setup-grid button .franchise-team-label small { font-size:clamp(8px,1.35vw,11px); line-height:1.1; }
+.franchise-setup-grid button .franchise-team-label { padding-bottom:8px; }
+.franchise-setup-grid button > .college-rank { position:absolute; bottom:1px; inset-inline-end:3px; margin:0; font-size:7px; line-height:1; }
+.franchise-setup-grid .franchise-team-blank { min-width:0; }
+@media (orientation:portrait) and (max-width:620px) {
+ #front-office[data-page=team] .front-heading h1 { font-size:clamp(15px,4.2vw,25px); }
+ .franchise-team-options { grid-template-columns:1fr; }
+ #front-office .franchise-setup-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:clamp(40px,9dvh,56px); }
+}
+@media (orientation:landscape) and (max-height:360px) {
+ #front-office[data-page=team] .front-heading { margin-bottom:4px; }
+ .franchise-team-options { margin-bottom:4px; }
+ .franchise-team-style { min-block-size:21px; }
+}
+@media (orientation:landscape) and (max-height:360px) {
+ #app-viewport .franchise-team-options .league-pick button { block-size:26px; min-block-size:26px; padding-inline:5px; font-size:9px; }
+}
+.franchise-teams { max-width: 780px; }
+.franchise-teams button { min-height: 70px; }
+.franchise-teams button span { overflow-wrap: anywhere; }
+.franchise-teams small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; }
+.take-over { margin-top: 10px; }
+.franchise-warning { color: var(--signal); font-size: 13px; margin: 6px 0 0; }
+.confirm-copy { color: var(--muted); max-width: 44ch; }
+.confirm-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 620px) and (orientation: portrait) {
+  #return-menu { min-height: 34px; padding-inline: 5px; font-size: 9px; }
+  #lobby-help { padding-inline: 5px; font-size: 9px; }
+  .save-card { gap: 6px; padding: 7px; }
+  .save-card>.club-logo { width: 31px; height: 31px; flex-basis: 31px; }
+  .save-info p { font-size: 11px; }
+  .save-actions { flex-direction: column; align-items: stretch; }
+  .save-card button { min-height: 31px; font-size: 9px; }
+  .franchise-teams button { min-height: 61px; }
+  .franchise-teams .club-logo { width: 34px; height: 28px; }
+  .franchise-teams small { font-size: 10px; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #front-office { margin-top: 5px; }
+  #franchise-back,#return-menu,#career-settings { min-height: 28px; padding: 3px 6px; font-size: 9px; }
+  .front-heading { margin: 4px 0 7px; }
+  .front-heading h1 { font-size: clamp(19px,4.9vw,35px); }
+  .front-heading .kicker { margin-bottom: 3px; font-size: 9px; }
+  .slot-list { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+  .save-card { align-items: stretch; flex-direction: column; padding: 5px; gap: 3px; }
+  .save-card>.club-logo { width: 26px; height: 26px; flex-basis: 26px; }
+  .save-info h2 { font-size: 13px; }
+  .save-info p { font-size: 11px; line-height: 1.14; }
+  .save-card button { min-height: 31px; padding: 3px 5px; font-size: 10px; }
+  .franchise-teams { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+  .franchise-teams button { min-height: 39px; padding: 3px; display: flex; justify-content: center; gap: 4px; font-size: 11px; }
+  .franchise-teams small { font-size: 10px; }
+  .franchise-teams .club-logo { width: 29px; height: 26px; flex: 0 0 29px; }
+  .take-over { margin-top: 5px; min-height: 32px; padding: 4px 9px; font-size: 11px; }
+  #coach-form { gap: 5px; }
+  #coach-form .primary { min-height: 35px; }
+}
+.league-pick { display: flex; justify-content: center; gap: 6px; }
+.league-pick button { min-height: 32px; padding: 4px 10px; }
+.league-pick button[aria-pressed="true"] { border-color: #8ee9ba; color: #8ee9ba; }
+#office [data-view][hidden] { display: none; }
+
+#coach-profile-button { min-height: 24px; padding: 2px 7px; font-size: 10px; max-width: 16ch; overflow: hidden; text-overflow: ellipsis; }
+.coach-offers { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+.coach-offers button { display: flex; align-items: center; text-align: left; gap: 4px; min-width: 0; min-height: 36px; padding: 2px 4px; font-size: 10px; }
+.coach-offers .club-logo { width: 23px; height: 23px; flex: 0 0 23px; }
+.coach-offers small { display: block; font-size: 9px; }
+.coach-card p { margin: 4px 0; }
+#front-office[data-page=team] .lobby-pager { margin: 2px 0; }
+#front-office[data-page=team] .lobby-pager button { min-height:26px; padding:2px; font-size:clamp(7px,1.45vw,10px); }
+
+.coach-portrait { width: 72px; height: auto; aspect-ratio: 28 / 30; display: block; image-rendering: pixelated; background: #243945; border: 1px solid var(--line); }
+#coach-form .coach-creator { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px; align-items: center; width: min(100%,405px); }
+#coach-form .coach-appearance { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 6px; }
+#coach-form .coach-appearance label { display: grid; gap: 2px; font-size: 11px; }
+#coach-form .coach-appearance select { width: 100%; min-width: 0; min-height: 29px; background: #182c36; border: 1px solid #5b7a7a; color: var(--ink); }
+#coach-form .coach-name-field { width: min(100%,405px); display: grid; gap: 3px; }
+.coach-card .coach-profile-heading { justify-content: start; }
+.coach-card .coach-profile-heading .coach-portrait { width: 40px; flex: 0 0 40px; }
+.coach-card .coach-profile-heading .coach-portrait ~ button { margin-left: auto; }
+@media (orientation: landscape) and (max-height: 360px) {
+  #coach-form .coach-portrait { width: 64px; }
+  #coach-form input { min-height: 32px; }
+}
+
+#front-office[data-page=career] #franchise-panel { max-width: 620px; margin-inline: auto; }
+.career-card { padding: 8px; }
+.career-card h1,.career-card h2,.career-card p { margin: 3px 0; }
+.career-card h1 { font: clamp(15px,3.5vw,25px) var(--pixel); }
+.career-create { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.career-create label { display: grid; gap: 3px; min-width: 0; font-size: 13px; }
+.career-create input,.career-create select { width: 100%; min-width: 0; min-height: 32px; color: var(--ink); background: #182c36; border: 1px solid #5b7a7a; font-size: 16px; }
+.career-create button { justify-self: start; grid-column: 1 / -1; }
+.career-card .primary { min-height: 30px; padding: 4px 8px; }
+
+.coach-create-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+.award-icon {
+ display:inline-block; width:13px; height:13px; position:relative;
+ vertical-align:middle; margin-right:4px; color:#ffd66e;
+ background:#223644; border:1px solid #496579;
+}
+.award-icon i { position:absolute; left:1px; top:1px; width:1px; height:1px; }
+.award-shield { color:#9fe4ff; }
+.award-star { color:#b4ffcb; }
+.award-clip { color:#f9d599; }
+.coach-offers button:disabled { opacity:1; background:var(--panel); color:var(--ink); cursor:default; }
+.coach-offers .coach-eligibility { color:var(--mint); }
+.coach-offers button:disabled .coach-eligibility { color:var(--signal); }
+@media(max-width:500px){ .coach-offers { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+#front-office[data-page=career]:has(.career-clubhouse) { margin-top:0; }
+#front-office[data-page=career]:has(.career-clubhouse) #franchise-panel { max-width:none; }
+.career-clubhouse .career-player {
+ width:100%; text-align:left; color:var(--ink); padding:0; align-items:flex-end;
+ border-radius:0; background:#15232d;
+}
+.career-player .hero-art {
+ background:repeating-linear-gradient(128deg,transparent 0 24px,#ffffff0e 24px 25px),
+  radial-gradient(ellipse at 76% 37%,var(--club-color),#15232d 71%);
+}
+.career-player .hero-art canvas {
+ position:absolute; right:5%; top:50%; transform:translateY(-50%); width:min(48%,220px);
+ height:auto; object-fit:contain; image-rendering:pixelated;
+}
+.career-player .hero-copy { display:block; position:relative; }
+.career-player .kicker,.career-player-info,.career-player-name { display:block; }
+.career-player-name { font:clamp(20px,5vw,48px)/1.1 var(--pixel); overflow-wrap:anywhere; }
+.career-player-info { margin-top:5px; font-size:11px; }
+.career-player .clubhouse-record { color:var(--mint); border:1px solid var(--line); padding:3px 5px; font-size:9px; }
+.career-clubhouse .tabs { grid-template-columns:repeat(6,minmax(0,1fr)); }
+.career-desk { min-width:0; margin-top:6px; overflow:hidden; background:var(--panel); border:1px solid var(--line); }
+.career-panel { display:flex; flex-direction:column; }
+.career-panel > .career-content { flex:1; min-width:0; margin:0; border:0; box-shadow:none; }
+.career-panel > .career-status { margin:0; padding:3px 6px; font-size:10px; background:var(--surface); }
+.career-desk .matchup-team { grid-template-rows:minmax(0,1fr); }
+.career-desk .career-content > :is(.matchup-header,.lobby-card-header) { margin:0 0 6px; padding:4px 7px; background:var(--surface); }
+.career-desk .gameday-matchup > .matchup-header { margin-bottom:0; }
+.career-training-body h3 { margin:3px 0; font-size:12px; color:var(--ink); }
+.career-editor { display:grid; grid-template-columns:minmax(70px,24%) minmax(0,1fr); align-items:center; gap:5px 9px; }
+.career-editor .career-avatar { width:min(100%,130px); image-rendering:pixelated; background:var(--bg); border:1px solid var(--line); }
+.career-edit-fields { display:grid; grid-template-columns:2fr 1fr; gap:5px; }
+.career-edit-fields label { display:grid; gap:3px; min-width:0; font-size:11px; }
+.career-edit-fields input:not([type=hidden]) { width:100%; min-width:0; min-height:31px; color:var(--ink); background:var(--bg); border:1px solid var(--line); font-size:16px; }
+.career-edit-fields fieldset { grid-column:1/-1; margin:0; padding:3px; min-width:0; border:0; }
+.career-edit-fields legend { padding:0; font-size:11px; }
+.career-editor footer { grid-column:1/-1; display:flex; gap:6px; align-items:center; justify-content:space-between; }
+.career-editor footer .primary { margin-left:auto; }
+@media (orientation:landscape) and (max-height:560px) {
+ .career-clubhouse {
+  display:grid; padding-top:6px;
+  grid-template-columns:minmax(115px,25%) minmax(0,1fr); grid-template-rows:32px auto; gap:6px 8px;
+ }
+ .career-clubhouse .career-player { grid-area:1/1/3/2; min-height:0; margin:0; }
+ .career-player .hero-art canvas {width:90%; top:35%; right:5%;}
+ .career-player .hero-copy { padding:8px; min-width:0; }
+ .career-player-name { font-size:clamp(13px,2.38vw,28px); }
+ .career-clubhouse .tabs { grid-area:1/2; margin:0; gap:3px; }
+ .career-clubhouse .tabs button { min-height:30px; font-size:10px; }
+ .career-desk { grid-area:2/2; margin:0; }
+}
+@media (orientation:portrait) and (max-width:620px) {
+ .career-clubhouse .career-player { min-height:114px; margin-top:8px; }
+ .career-player .hero-copy { padding:7px 9px; }
+}
+
+#office .coach-profile-card { padding:5px; }
+#office .coach-profile-card .roster-note { margin:3px 0; font-size:clamp(9px,1.55vw,12px); }
+.coach-records { display:grid; grid-template-columns:.8fr 1.1fr 1.1fr; gap:4px; }
+.coach-records > div {
+ display:grid;
+ align-content:start;
+ gap:2px;
+ min-width:0;
+ padding:3px 4px;
+ border:1px solid var(--line);
+ background:var(--surface);
+}
+.coach-records small { color:var(--muted); font-size:clamp(8px,1.3vw,11px); }
+.coach-records b { font-size:clamp(11px,1.75vw,16px); }
+.coach-records span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:clamp(8px,1.23vw,11px); }
+#office .coach-profile-card .rows { table-layout:fixed; }
+#office .coach-profile-card .rows :is(th,td) { padding:2px 3px; font-size:clamp(8px,1.25vw,11px); }
+.coach-profile-card .rows :is(th,td):first-child { width:7ch; }
+.coach-profile-card .rows :is(th,td):nth-child(3),.coach-profile-card .rows :is(th,td):nth-child(4) { width:9ch; }
+.coach-profile-card .rows :is(th,td):last-child { width:27%; }
+.coach-profile-card .rows td:nth-child(2) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.coach-honor { display:flex; align-items:center; justify-content:flex-end; gap:3px; }
+.coach-honor strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#office .coach-profile-card :is(.primary,.lobby-pager .quiet) { min-height:22px; padding:2px 5px; font-size:clamp(8px,1.3vw,11px); }
+ .coach-profile-actions,.coach-profile-footer { display:flex; align-items:center; gap:4px; }
+.coach-profile-actions { margin-inline-start:auto; flex:none; }
+#office .coach-profile-card .coach-profile-heading { flex-wrap:nowrap; }
+#office .coach-profile-card .coach-profile-heading h2 { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#office .coach-profile-actions :is(.quiet,.primary) { margin:0; min-height:22px; padding:2px 4px; font-size:clamp(8px,1.3vw,11px); white-space:nowrap; }
+#office .coach-profile-card .coach-profile-footer .lobby-pager { margin:2px 0 0 auto; }
+#office .coach-profile-card .coach-record-note { margin:2px 0; font-size:8px; }
+@media (max-height:350px) {
+ #office .coach-profile-card { padding:3px; }
+ #office .coach-profile-card .coach-profile-heading .coach-portrait { width:28px; flex-basis:28px; }
+ #office .coach-profile-card .roster-note { margin:1px 0; }
+ #office .coach-profile-card .lobby-pager { margin:2px 0; }
+ .coach-records > div { padding:2px 3px; gap:0; }
+ #office .coach-profile-card .rows :is(th,td) { padding-block:1px; }
+}
+
+.transfer-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.transfer-heading .transfer-tools {display:flex;gap:6px}
+.transfer-tools button.quiet {font-size:13px;min-height:38px;padding:6px 12px}
+.transfer-tools button:disabled {opacity:.48}
+@media(max-width:520px),(max-height:450px){
+ .transfer-heading h1 {font-size:clamp(16px,4vw,24px)}
+ .transfer-tools button.quiet {font-size:11px;min-height:33px;padding:4px 7px}
+}

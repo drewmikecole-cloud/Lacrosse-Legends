@@ -1,0 +1,355 @@
+.career-setup .front-heading h1 { margin-bottom:6px; }
+.career-start-choices {
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ grid-column:1/-1;
+ gap:5px;
+ margin:0;
+ padding:3px 0;
+ border:0;
+}
+.career-start-choices legend { margin-bottom:2px; color:var(--muted); font-size:11px; }
+.career-create .career-start-choice {
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr);
+ align-items:center;
+ gap:3px 5px;
+ min-height:42px;
+ padding:5px;
+ font-size:clamp(9px,1.8vw,12px);
+ background:var(--surface);
+ border:1px solid var(--line);
+ cursor:pointer;
+}
+.career-create .career-start-choice:has(:checked) { border-color:var(--mint); color:var(--mint); }
+.career-create .career-start-choice input { width:12px; min-height:0; margin:0; accent-color:var(--mint); }
+.career-start-choice span { grid-column:2; color:var(--signal); }
+.career-showcase { padding:6px; }
+.career-showcase h1 { margin:0; font:clamp(16px,3vw,25px) var(--pixel); }
+.career-showcase-pregame { display:grid; gap:6px; padding:12px 6px; justify-items:start; }
+.career-showcase-pregame :is(p,h2) { margin:0; }
+.career-showcase-pregame h2 { font-size:clamp(14px,3vw,23px); }
+.career-showcase-result { margin:5px 2px; font:clamp(9px,1.8vw,13px) var(--pixel); }
+.career-offers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,var(--offer-height,78px)); gap:5px; }
+.career-offer {
+ display:grid;
+ grid-template-columns: auto minmax(0,1fr) auto;
+ grid-template-rows:auto auto;
+ align-items:center;
+ align-content:center;
+ min-width:0;
+ gap:2px 4px;
+ padding:5px;
+ background:linear-gradient(115deg,color-mix(in srgb,var(--match-color) 50%,var(--panel)),var(--panel));
+ border:1px solid var(--match-accent);
+}
+.career-offer .club-logo { width:29px; height:29px; }
+.career-offer > div:first-of-type { grid-column:2/-1; min-width:0; }
+.career-offer h2 { margin:0; font:clamp(9px,1.6vw,14px)/1.15 var(--pixel); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.career-offer-details { grid-column:1/3; min-width:0; }
+.card .career-offer p { margin:0; color:var(--match-accent); font:clamp(8px,1.35vw,10px)/1.06 var(--pixel); white-space:nowrap; }
+.career-offer .primary { margin:0; min-height:29px; padding:3px 6px; font-size:10px; }
+.career-depth { margin-right:auto; color:var(--muted); font:clamp(8px,1.4vw,11px)/1.2 var(--pixel); }
+.career-season-choice { display:flex; flex-wrap:wrap; justify-content:center; gap:5px; }
+@media(orientation:landscape) {
+ .career-create label:has(select[name=position]) { grid-column:1 / -1; }
+}
+@media(max-width:460px) and (orientation:portrait) {
+ .career-offers { --offer-height:108px; }
+ .career-offer { grid-template-columns:auto minmax(0,1fr); }
+ .career-offer .primary { grid-column:2; justify-self:start; }
+ .career-offer-details { grid-column:1/-1; }
+ .career-start-choice { overflow-wrap:anywhere; }
+}
+.showcase-rivals { display:flex; align-items:center; flex-wrap:wrap; gap:7px 13px; }
+.showcase-rivals > div { display:flex; align-items:center; gap:5px; font:clamp(11px,2.3vw,19px) var(--pixel); }
+.showcase-rivals .club-logo { width:clamp(27px,6vw,48px); height:clamp(27px,6vw,48px); }
+.showcase-rivals > span { color:var(--signal); font:11px var(--pixel); }
+.career-offer-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px; margin-top:4px; }
+.career-offer-footer .quiet,.career-showcase .matchup-header .quiet { min-height:27px; padding:3px 7px; font-size:10px; }
+.career-offer-footer .sub-pages { min-width:108px; padding:0; }
+.career-offer-footer .sub-pages .quiet { min-width:32px; }
+@media(max-height:380px) and (orientation:landscape) {
+ .career-offers { --offer-height:58px; }
+ .career-offer { padding:3px 5px; gap:2px 5px; }
+ .career-offer .club-logo { width:24px; height:24px; }
+ .career-offer button { min-height:25px; padding-block:2px; }
+}
+.career-grade-summary { display:flex; align-items:center; flex-wrap:wrap; gap:5px 10px; margin:4px 0; padding:4px 6px; color:var(--ink); background:var(--surface); font-size:10px; }
+.career-grade-summary b { color:var(--signal); }
+.career-stat-levels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin:4px 0; }
+.career-stat-levels .quiet { min-height:28px; padding:3px 5px; font-size:clamp(9px,1.45vw,11px); }
+[data-team-theme] .career-stat-levels .quiet[aria-pressed=true] { color:var(--shade); background:var(--mint); }
+.career-desk .matchup-header .game-picker { min-height:27px; padding:3px 6px; font-size:10px; }
+.career-hub-nav { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; margin-bottom:4px; }
+.career-history-nav { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.career-hub-nav .quiet { min-height:27px; padding:3px 4px; font-size:clamp(8px,1.3vw,11px); }
+[data-team-theme] .career-hub-nav .quiet[aria-pressed=true] { color:var(--shade); background:var(--mint); }
+.career-hub-table :is(th,td) { padding:3px 5px; font-size:clamp(9px,1.45vw,12px); }
+.career-club-label { display:inline-flex; align-items:center; gap:4px; vertical-align:middle; }
+.career-club-label .club-logo { width:18px; height:18px; flex:none; }
+.career-hub .lobby-pager { margin-top:4px; }
+.career-hub .roster-note { margin-block:4px; font-size:clamp(8px,1.4vw,11px); }
+.career-recap { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.career-recap h3 { margin:1px 0 4px; color:var(--mint); font:10px/1.3 var(--pixel); }
+.career-recap .recap-team { min-height:46px; padding:3px 4px; gap:3px; }
+.career-recap .recap-crest { padding:1px; }
+.career-recap .recap-crest .club-logo { width:21px; height:21px; }
+.career-recap .recap-team-name { font-size:clamp(8px,1.05vw,11px); }
+.career-recap .recap-score { font-size:clamp(13px,2.2vw,21px); }
+.career-recap .recap-champion { padding:4px; background:var(--surface); }
+.career-season-awards .award-icon { margin-inline-end:3px; vertical-align:middle; }
+.career-desk .playoff-bracket { margin-top:4px; }
+@media (max-width:550px) and (orientation:portrait) {
+ .career-clubhouse .tabs { gap:3px; }
+ .career-clubhouse .tabs button { min-height:34px; padding-inline:2px; font-size:clamp(8px,2.5vw,11px); }
+ .career-recap { grid-template-columns:1fr; }
+}
+
+.career-coach-body { display:grid; gap:6px; padding:0 7px 7px; }
+.career-coach-identity {
+ display:flex;
+ align-items:center;
+ gap:8px;
+ min-width:0;
+}
+.career-coach-identity .coach-portrait {
+ width:clamp(36px,12dvh,58px);
+ height:auto;
+ background:var(--surface);
+ border:1px solid var(--line);
+ image-rendering:pixelated;
+}
+.career-coach h3,.career-coach p { margin:0; }
+.career-coach h3 { color:var(--ink); font:clamp(11px,2vw,16px)/1.3 var(--pixel); }
+.career-coach p { color:var(--muted); font-size:clamp(9px,1.55vw,12px); line-height:1.35; }
+.career-coach-trust {
+ display:grid;
+ grid-template-columns:auto minmax(35px,1fr) auto;
+ align-items:center;
+ gap:6px;
+ padding:5px;
+ background:var(--surface);
+ color:var(--ink);
+ font:clamp(8px,1.4vw,11px)/1.3 var(--pixel);
+}
+.career-coach-trust meter { width:100%; height:13px; }
+.career-coach-trust meter::-webkit-meter-optimum-value { background:var(--mint); }
+.career-coach-trust b,.career-coach-trust strong { color:var(--mint); }
+.career-coach-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.career-coach-option {
+ display:grid;
+ align-content:start;
+ gap:3px;
+ padding:5px;
+ background:var(--surface);
+ border:1px solid var(--line);
+}
+.career-coach-option button {
+ width:100%;
+ min-height:32px;
+ margin-top:3px;
+ padding:3px 4px;
+ font-size:clamp(9px,1.55vw,11px);
+}
+
+.career-create-face { grid-column:1/-1; padding:4px 6px; margin:0; min-width:0; border:1px solid var(--line); }
+.career-create-face > div { display:grid; align-items:center; grid-template-columns:clamp(45px,11vw,64px) 1fr; gap:7px; }
+.career-create-face legend { color:var(--muted); font-size:11px; }
+:is(.career-create-face,.career-editor) .coach-appearance { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 6px; }
+:is(.career-create-face,.career-editor) .coach-appearance label { display:grid; gap:2px; font-size:10px; }
+:is(.career-create-face,.career-editor) .coach-appearance :is(select,.game-picker) {
+ width:100%; min-width:0; min-height:28px; padding:1px 3px; font-size:11px;
+ background:var(--surface); color:var(--ink); border:1px solid var(--line);
+}
+.career-edit-previews { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; align-items:end; }
+.career-editor .career-edit-previews canvas { width:100%; }
+.career-editor footer .primary { margin-block:0; min-height:32px; padding:4px 8px; }
+.career-editor .game-menu-error:empty { display:none; }
+:is(.career-create-face,.career-edit-previews) [data-career-face] {
+ width:100%; height:auto; image-rendering:pixelated; background:var(--surface); border:1px solid var(--line);
+}
+
+.career-desk .career-chemistry-link {
+ min-height:25px;
+ padding:3px 6px;
+ margin:0;
+ font-size:clamp(8px,1.45vw,11px);
+}
+.career-chemistry .club-logo { width:23px; height:23px; }
+.career-chemistry-summary {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:4px;
+}
+.career-chemistry-summary > div {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:4px;
+ padding:5px;
+ background:var(--surface);
+ color:var(--ink);
+ font:clamp(8px,1.4vw,11px)/1.3 var(--pixel);
+}
+.career-chemistry-summary strong,.career-chemistry td strong { color:var(--mint); }
+.career-chemistry .rows { margin-block:4px; }
+
+.career-offer-divisions{margin:3px 0 5px;gap:4px}
+.career-offer-divisions button{min-height:27px;padding:2px 5px;font-size:clamp(8px,2.5dvh,11px);white-space:nowrap}
+
+#front-office .career-clubhouse:is([data-career-view=player],[data-career-view=edit]) .career-desk {
+ overflow:hidden;
+ scrollbar-gutter:auto;
+}
+.career-upgrade-panel,.career-edit-panel { padding:clamp(5px,1.8dvh,12px); }
+.career-upgrade-panel .matchup-header,.career-edit-panel .matchup-header { justify-content:space-between; }
+.career-upgrade-panel .matchup-header button,.career-edit-panel .matchup-header button {
+ min-height:28px; padding:2px 6px; font-size:10px;
+}
+.career-upgrade-panel .career-builds {
+ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px;
+}
+.career-upgrade-panel .career-builds button {
+ min-height:28px; padding:2px 3px; font-size:clamp(8px,1.5vw,11px); line-height:1.2;
+}
+.career-upgrade-panel .career-builds button[aria-pressed=true] { border-color:var(--mint); color:var(--mint); }
+.career-upgrade-panel .career-training-body > p { margin:4px 0; }
+.career-upgrade-panel .training-xp > :is(b,span:last-child) { flex:none; }
+.career-upgrade-status { color:var(--mint); text-align:center; font-size:9px; }
+.career-upgrade-panel .training-tree section { min-width:0; }
+.career-upgrade-panel .training-tree button { min-height:23px; padding:2px 5px; }
+.career-upgrade-panel .training-tree small { font-size:clamp(9px,1.5vw,11px); }
+.career-hub .college-standings-tabs { margin-bottom:3px; }
+.college-standings .college-standings-tabs { min-width:40%; margin:0; }
+.college-standings .rows th[scope=row] { color:var(--ink); }
+
+@media (orientation:landscape) and (max-height:430px),(orientation:portrait) and (max-height:600px) {
+ #front-office .career-upgrade-panel .matchup-header,#front-office .career-edit-panel .matchup-header { margin-bottom:3px; padding:2px 4px; }
+ .career-upgrade-panel .training-tree { grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; }
+ .career-upgrade-panel .training-tree section { gap:2px; padding:2px 3px; }
+ .career-upgrade-panel .training-tree strong { font-size:11px; }
+ .career-upgrade-panel .training-price { gap:2px; font-size:9px; }
+ .career-upgrade-panel .training-price button { min-height:20px; font-size:9px; }
+ .career-upgrade-panel .career-medical-strip { margin:1px 0; padding:2px 4px; }
+ .career-upgrade-panel .career-training-body > p { margin:2px 0; font-size:9px; padding-block:2px; }
+ .career-editor .career-edit-fields input:not([type=hidden]) { min-height:28px; }
+ .career-editor .coach-appearance .game-picker { min-height:23px; }
+}
+@media (orientation:landscape) and (max-height:330px) {
+ #front-office :is(.career-upgrade-panel,.career-edit-panel) .matchup-header button { min-height:22px; }
+ #front-office .career-upgrade-panel .career-builds button { min-height:24px; }
+ #front-office .career-upgrade-panel .training-tree section { grid-template-columns:minmax(0,1fr) auto; }
+ .career-upgrade-panel .training-price { align-items:center; }
+ .career-upgrade-panel .training-tree strong { line-height:1.1; }
+ .career-upgrade-panel .training-tree small { line-height:1.05; margin-top:0; }
+ .career-upgrade-panel .career-medical-strip { font-size:8px; line-height:1.1; padding-block:1px; }
+ .career-upgrade-panel .career-training-body > p { margin-block:1px; padding-block:0; }
+ .career-upgrade-panel .training-tree section { padding-block:1px; }
+ .career-editor .coach-appearance { grid-template-columns:repeat(4,minmax(0,1fr)); }
+ .career-editor .coach-appearance label { font-size:9px; }
+ .career-editor { row-gap:2px; }
+ .career-edit-panel { padding-block:4px; }
+ .career-editor .career-edit-fields fieldset { padding:0; }
+ .career-editor footer .primary { min-height:25px; }
+ .career-showcase { padding-block:4px; }
+ .career-showcase .career-showcase-result { margin-block:3px; }
+ .career-offer-divisions { margin-block:2px; }
+ .career-offers { --offer-height:49px; gap:3px; }
+ .career-offer h2 { line-height:1.05; }
+ .career-offer .club-logo { width:13px; height:13px; }
+ .career-offer .primary { min-height:20px; padding:2px 3px; font-size:9px; }
+ .career-offer-footer { margin-top:3px; }
+ .career-desk .career-showcase:has(.career-offers),.career-hub:has(.college-standings-tabs) { padding:4px; }
+ .career-desk .career-showcase .career-offers { --offer-height:45px; }
+}
+@media (orientation:landscape) and (max-height:430px) {
+ .career-transfer-offers { display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:start; gap:3px; }
+ .career-transfer-offers > :is(header,p,.career-offers) { grid-column:1/-1; }
+ .career-transfer-offers .career-offers { grid-row:4; --offer-height:63px; }
+ .career-transfer-offers .career-offer-divisions { grid-row:3; margin:0; }
+ .career-transfer-offers .career-offer-footer { grid-area:3/2; margin:0; flex-wrap:nowrap; }
+ .career-transfer-offers .career-offer-footer .sub-pages { min-width:0; }
+ .career-transfer-offers .career-offer-footer .quiet { padding-inline:3px; white-space:nowrap; }
+ .career-desk .career-showcase .matchup-header,.career-hub:has(.college-standings-tabs) .matchup-header { margin-bottom:2px; padding:2px 4px; }
+ .career-hub:has(.college-standings-tabs) .career-hub-table :is(th,td) { padding-block:1px; }
+ .career-hub:has(.college-standings-tabs) .career-club-label .club-logo { width:14px; height:14px; }
+}
+@media (orientation:landscape) and (max-height:330px),(orientation:portrait) and (max-height:560px) {
+ #office .college-standings { padding:4px; }
+ #office .college-standings .rows :is(td,th) { padding-block:1px; font-size:9px; }
+ #office .college-standings .club-profile-link { min-height:18px; padding-block:0; }
+ #office .college-standings .career-club-label .club-logo { width:14px; height:14px; }
+}
+@media (orientation:portrait) and (max-height:560px) {
+ .career-clubhouse[data-career-view=portal] .career-player { min-height:80px; margin-top:3px; }
+ .career-clubhouse[data-career-view=portal] .career-player .hero-copy { padding-block:4px; }
+ .career-transfer-offers .career-offers { --offer-height:90px; grid-template-rows:var(--offer-height); }
+ .career-transfer-offers .career-offer { padding:3px; gap:2px 4px; }
+ .career-transfer-offers .career-offer .primary { min-height:24px; }
+ .career-clubhouse[data-career-view=portal] .career-player-name { font-size:16px; }
+}
+@media (orientation:portrait) and (max-height:600px) {
+ .career-clubhouse:has(.college-standings-tabs) .career-player { min-height:90px; margin-top:4px; }
+ .career-clubhouse:has(.college-standings-tabs) .career-player .hero-copy { padding-block:4px; }
+ .career-hub:has(.college-standings-tabs) { padding:4px; }
+ .career-hub:has(.college-standings-tabs) .career-hub-table :is(th,td) { padding-block:1px; }
+ .career-clubhouse:is([data-career-view=player],[data-career-view=edit]) .career-player { min-height:75px; margin-top:3px; }
+ .career-clubhouse:is([data-career-view=player],[data-career-view=edit]) .career-player .hero-copy { padding-block:4px; }
+ .career-clubhouse:is([data-career-view=player],[data-career-view=edit]) .career-player-name { font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+ .career-clubhouse:is([data-career-view=player],[data-career-view=edit]) .career-player .kicker { margin-bottom:2px; }
+}
+
+/* Keep the Career controls visible while paging through longer lists. */
+#front-office .career-clubhouse:is([data-career-view=league],[data-career-view=coach],[data-career-view=chemistry]) .career-desk {
+ scrollbar-gutter:auto;
+}
+.career-league .career-hub-table { table-layout:fixed; }
+.career-league :is(.rows,.news-rankings) :is(th,td) { overflow-wrap:anywhere; }
+.career-league .career-hub-table :is(th,td):first-child { width:13%; }
+.career-league .career-hub-table :is(th,td):nth-child(2) { width:38%; }
+.career-league .news-rankings { margin:0; padding:0; }
+.career-league .playoff-bracket { margin:0; }
+@media (max-height:420px), (max-width:390px) {
+ #front-office .career-desk :is(.career-league,.career-coach,.career-chemistry) { padding:4px; }
+ #front-office .career-desk :is(.career-league,.career-coach,.career-chemistry) > .matchup-header { margin:0 0 3px; padding:2px 4px; }
+ #front-office .career-desk :is(.career-league,.career-chemistry) :is(.career-hub-nav,.roster-note,.lobby-pager,.rankings-caption,.schedule-own-record) { margin-block:2px; }
+ #front-office .career-desk :is(.career-league,.career-chemistry) :is(.rows th,.rows td) { padding:1px 3px; font-size:clamp(8px,1.5vw,11px); line-height:1.15; }
+ #front-office .career-desk :is(.career-league,.career-chemistry) :is(.career-hub-nav button,.lobby-pager button,.rankings-toolbar button) {
+  block-size:22px; min-block-size:22px; padding:0 4px; line-height:1.05;
+ }
+ .career-league .career-club-label .club-logo,.career-league .college-rankings .club-logo { width:14px; height:14px; }
+ .career-league .college-rankings,.career-league .league-rankings-panel { padding:2px; }
+ .career-league .news-rank-row { padding-block:1px; min-height:20px; }
+ .career-coach .career-coach-body { gap:4px; padding:0 3px 3px; }
+ .career-coach .career-coach-identity .coach-portrait { width:clamp(29px,10dvh,38px); }
+ .career-coach .career-coach-trust,.career-coach .career-coach-option { padding:3px 4px; }
+ .career-coach .career-coach-option { gap:2px; }
+ .career-coach .career-coach-option button { min-height:24px; margin-top:1px; }
+ .career-coach .career-coach-trust meter { height:10px; }
+ .career-chemistry .career-chemistry-summary { gap:3px; margin:2px 0; }
+}
+@media (max-height:350px) {
+ #front-office .career-desk :is(.career-league,.career-coach,.career-chemistry) > .matchup-header h2 { font-size:12px; }
+ .career-coach .career-coach-body { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; }
+ .career-coach .career-coach-trust { grid-template-columns:minmax(0,1fr) auto; gap:2px; }
+ .career-coach .career-coach-trust meter { grid-area:2/1/3/-1; }
+ .career-coach .career-coach-options,.career-coach .career-coach-body > p { grid-column:1/-1; }
+ .career-league .career-hub-nav { gap:2px; }
+ .career-league .career-leader-stats .quiet { padding-inline:1px; font-size:8px; }
+ .career-league .ncaa-bracket { gap:1px; padding:1px 3px; }
+}
+
+.career-league .career-league-moves { min-width:0; }
+.career-league .career-league-moves .rows { table-layout:fixed; }
+.career-league .career-league-moves :is(th,td):first-child { width:27%; }
+.career-league .career-league-moves :is(th,td) { padding:3px 4px; line-height:1.2; }
+@media (max-height:350px) {
+ .career-league .bracket-round header { padding:1px 0; }
+ .career-league .bracket-round h3 { margin:0; font-size:10px; }
+ .career-league .bracket-team { min-height:17px; line-height:1.05; }
+ .career-league .bracket-team .club-logo { width:12px; height:12px; }
+ .career-league .bracket-games { gap:3px; }
+ .career-league .bracket-status { margin:2px 0; font-size:9px; }
+ .career-league .career-league-moves :is(th,td) { padding:2px 3px; }
+}

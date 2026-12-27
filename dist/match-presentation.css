@@ -1,0 +1,95 @@
+.match-broadcast{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:#071827dc;color:#f0f8ff}
+.match-broadcast article,.film-study article{width:min(580px,92vw);padding:12px;text-align:center;border:2px solid var(--line);background:var(--panel)}
+.match-broadcast h2,.film-study h2{margin:3px 0 8px;color:var(--mint);font:clamp(16px,4vw,26px) var(--pixel)}
+.broadcast-scene{position:relative;display:flex;justify-content:space-evenly;gap:16px;overflow:hidden;background:repeating-linear-gradient(90deg,#123d34 0 20%,#16493e 20% 40%);padding:9px;margin-bottom:7px}
+.broadcast-scene>span{display:grid;justify-items:center;gap:4px;animation:broadcast-in .5s ease both}
+.broadcast-scene>span:nth-child(2){animation-delay:.16s}
+.broadcast-scene .club-logo{width:clamp(30px,13dvh,72px);height:clamp(30px,13dvh,72px)}
+.broadcast-scene small{font-size:11px;color:#dcf6ee}
+.warmup-ball{position:absolute;bottom:23%;left:12%;width:8px;height:8px;background:#ffdf70;border:1px solid #33280e;animation:warmup-pass 1.25s ease-in-out infinite alternate}
+
+.film-study{max-width:96vw;max-height:94dvh;padding:0;border:0;background:none;color:var(--ink);margin:auto}
+.film-study::backdrop{background:#081216eb}
+.film-study article{padding:clamp(5px,1.6dvh,12px);border-color:var(--team-edge,var(--line));text-align:left}
+.film-study header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:4px}
+.film-study h2{margin:0;color:var(--signal);font:clamp(13px,4dvh,22px) var(--pixel)}
+.film-opponent{color:var(--muted);font:clamp(9px,2.7dvh,12px) var(--pixel);text-align:right}
+.film-playback{background:var(--shade,var(--bg));border:1px solid var(--line)}
+.film-playback canvas{display:block;width:100%;height:auto;max-height:60dvh;object-fit:contain;image-rendering:pixelated}
+.film-clip-label{margin:0;padding:4px 6px;color:var(--mint);font:clamp(9px,2.9dvh,12px) var(--pixel)}
+.film-report{padding:5px 7px;background:var(--surface);border:1px solid var(--line)}
+.film-report p{margin:4px 0;color:var(--ink);font-size:clamp(11px,3dvh,14px)}
+.film-report .film-credit{color:var(--signal);font-family:var(--pixel)}
+.film-study footer{display:flex;justify-content:end;margin-top:5px}
+.film-study footer button{min-height:var(--menu-control,28px);padding:3px 8px}
+.prep-impact{margin:0;color:var(--muted);font-size:clamp(10px,3dvh,13px)}
+@keyframes broadcast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes warmup-pass{0%{left:12%;transform:translateY(0)}50%{transform:translateY(-24px)}100%{left:85%;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.broadcast-scene>span,.warmup-ball{animation:none}}
+
+#match .match-broadcast[data-segment=halftime] { z-index:11; background:#081711d9; }
+#match .match-broadcast .halftime-sheet {
+ position:relative;
+ grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);
+}
+#match .halftime-sheet header { position:absolute; inset:var(--sub-gap) var(--sub-gap) auto; padding:2px 4px; }
+#match .halftime-sheet h2 { margin:0; text-align:center; }
+#match .halftime-sheet .broadcast-scene { display:contents; }
+.halftime-team-panels {
+ grid-row:1;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--sub-gap);
+ padding-top:clamp(20px,7dvh,31px);
+ min-height:0;
+}
+.halftime-team {
+ display:grid;
+ grid-template-rows:auto minmax(0,1fr);
+ background:radial-gradient(ellipse at 50% 55%,var(--match-color),var(--bg) 86%);
+ border:1px solid var(--line);
+ border-top:2px solid var(--match-edge);
+ min-width:0;
+}
+.halftime-team-line {
+ display:flex;
+ align-items:center;
+ gap:clamp(4px,1.4vw,10px);
+ padding:clamp(3px,1.2dvh,8px) clamp(5px,2vw,12px);
+ background:var(--surface);
+ text-align:left;
+}
+.halftime-team:last-child .halftime-team-line { flex-direction:row-reverse; text-align:right; }
+.halftime-team-line strong { color:var(--match-accent); font:clamp(20px,8dvh,52px)/1 var(--score); }
+.halftime-team-line b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:clamp(8px,2.8dvh,13px) var(--pixel); }
+.halftime-crest { display:grid; place-items:center; }
+.halftime-crest .club-logo { width:min(85%,clamp(26px,18dvh,90px)); height:auto; aspect-ratio:1; }
+.halftime-stats {
+ grid-row:3;
+ width:100%;
+ border-collapse:collapse;
+ background:var(--surface);
+ color:var(--ink);
+ font:clamp(9px,3dvh,14px)/1.2 var(--pixel);
+ font-variant-numeric:tabular-nums;
+}
+.halftime-stats :is(th,td) { padding:2px 4px; white-space:nowrap; }
+.halftime-stats tbody td { font-size:clamp(11px,4.2dvh,20px); }
+.halftime-stats thead { color:var(--mint); background:var(--bg); }
+.halftime-stats tbody th { font-weight:normal; color:var(--muted); }
+.halftime-stats tbody tr:nth-child(even) { background:var(--panel); }
+#match .halftime-sheet footer { grid-row:2; display:flex; justify-content:center; }
+#match .halftime-sheet #broadcast-skip {
+ min-height:var(--sub-control);
+ padding:3px 9px;
+ font-size:clamp(9px,3dvh,12px);
+}
+@media(max-height:320px) and (orientation:landscape) {
+ .halftime-stats :is(th,td) { padding-block:1px; }
+ .halftime-stats tbody td { font-size:11px; }
+}
+@media(max-height:260px) and (orientation:landscape) {
+ .halftime-stats tbody td { font-size:10px; }
+ .halftime-team-line { padding-block:2px; }
+ .halftime-crest .club-logo { width:clamp(24px,15dvh,39px); }
+}

@@ -1,0 +1,217 @@
+#office .hero { background:#15232d; }
+#office .hero-art {
+ background:
+  repeating-linear-gradient(128deg,transparent 0 24px,#ffffff0e 24px 25px),
+  radial-gradient(ellipse at 76% 37%,var(--club-color,#345b5a),#15232d 71%);
+}
+#office .hero-art .club-logo {
+ position:absolute;
+ display:block;
+ right:clamp(6px,6%,44px);
+ top:50%;
+ transform:translateY(-50%) rotate(-8deg);
+ width:min(62%,280px);
+ height:auto;
+ aspect-ratio:1;
+ filter:drop-shadow(6px 9px 0 #10172280);
+ opacity:.86;
+}
+#office .hero-art .club-logo canvas { object-fit:contain; object-position:center; }
+#office .hero-art .logo-fallback { display:none; }
+#office .hero::after {
+ background:linear-gradient(90deg,#101c20e5,transparent 79%),linear-gradient(0deg,#101c20eb,transparent 78%);
+}
+#office .hero-copy { position:relative; }
+#office .clubhouse-record {
+ display:inline-block;
+ margin:5px 0 0;
+ border:1px solid #81a8a978;
+ background:#111e27d9;
+ color:#c1ffe4;
+ padding:3px 6px;
+ font:clamp(8px,1.4vw,11px)/1.2 var(--pixel);
+}
+@media (orientation:landscape) and (max-height:560px){
+ #office .hero-art .club-logo { width:min(80%,170px); right:-5%; top:36%; }
+}
+
+.clubhouse-status { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:5px; }
+#office .clubhouse-status .clubhouse-record { margin:0; }
+.morale-badge { display:inline-block; white-space:nowrap; border:1px solid currentColor; border-radius:3px; padding:3px 5px; background:#151e29; font:10px/1.2 var(--pixel); }
+.morale-badge[data-morale=low] { color:#ff8d88; background:#401d24; }
+.morale-badge[data-morale=medium] { color:#ffcc6c; background:#3b2b19; }
+.morale-badge[data-morale=high] { color:#9af4a5; background:#193929; }
+.clubhouse-status .morale-badge { font-size:clamp(8px,1.4vw,11px); }
+.profile-morale { display:flex; align-items:center; gap:7px; margin-top:5px; }
+.morale-change { font-size:11px; color:var(--muted); }
+
+
+:is(#office #desk,.career-desk) .gameday-matchup {
+ display:grid;
+ grid-template-rows:auto minmax(0,1fr) auto;
+ grid-template-columns:minmax(0,1fr);
+ justify-content:stretch;
+ justify-items:stretch;
+ align-items:stretch;
+ padding:0;
+ overflow:hidden;
+}
+.matchup-header,.matchup-actions {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:6px;
+ padding:5px clamp(7px,2vw,18px);
+ background:#142330;
+}
+:is(#office,.career-clubhouse) .matchup-header h2 { margin:0; font:clamp(12px,2.4vw,21px) var(--pixel); }
+.matchup-header span { color:var(--muted); font:clamp(8px,1.5vw,12px) var(--pixel); }
+:is(#office #desk,.career-desk) .gameday-matchup .matchup-board {
+ position:relative;
+ width:100%;
+ margin:0;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ align-items:stretch;
+ gap:0;
+}
+:is(#office,.career-clubhouse) .matchup-board .matchup-vs {
+ position:absolute;
+ left:50%;
+ top:42%;
+ transform:translate(-50%,-50%) rotate(-5deg);
+ display:grid;
+ place-items:center;
+ width:clamp(24px,5vw,49px);
+ aspect-ratio:1;
+ color:var(--signal);
+ border:2px solid var(--signal);
+ background:#101924;
+ box-shadow:0 0 0 3px #101924a0;
+ font:clamp(9px,1.8vw,17px) var(--pixel);
+ z-index:1;
+}
+:is(#office,.career-clubhouse) .matchup-board .matchup-team {
+ display:grid;
+ grid-template-rows:minmax(0,1fr) auto;
+ min-width:0;
+ padding:clamp(5px,1vw,13px);
+ border-top:3px solid var(--match-edge,var(--match-accent));
+ background:
+  repeating-linear-gradient(125deg,transparent 0 22px,#ffffff14 22px 24px),
+  radial-gradient(circle at 25% 30%,var(--match-color),#132330 76%);
+ text-align:left;
+}
+:is(#office,.career-clubhouse) .matchup-board .matchup-team:last-child { border-left:1px solid #b2cdcc69; }
+:is(#office,.career-clubhouse) .matchup-team .matchup-identity {
+ display:flex;
+ align-items:center;
+ justify-content:flex-start;
+ gap:clamp(5px,1.2vw,14px);
+ padding:2px 3px;
+ text-align:left;
+}
+:is(#office,.career-clubhouse) .matchup-identity .club-logo {
+ flex:none;
+ width:clamp(44px,23dvh,115px);
+ height:clamp(44px,23dvh,115px);
+ filter:drop-shadow(4px 6px 0 #0c1422bf);
+}
+.matchup-identity .matchup-copy { display:grid; flex:1; gap:4px; min-width:0; }
+.matchup-name { display:flex; align-items:center; gap:5px; min-width:0; }
+.matchup-name .college-rank { flex:none; margin:0; }
+.matchup-name strong { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:clamp(10px,2.05vw,26px)/1.12 var(--pixel); }
+.matchup-meta { display:grid; grid-template-columns:minmax(4.5ch,max-content) minmax(0,1fr); align-items:center; gap:4px 8px; }
+.matchup-meta small { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--match-accent); font:clamp(9px,1.5vw,13px)/1.2 var(--pixel); }
+.matchup-meta small + small { border-inline-start:1px solid var(--line); padding-inline-start:7px; }
+.matchup-style-slot { min-height:23px; }
+.matchup-style-slot .club-play-style { display:grid; gap:1px; }
+.matchup-style-slot .club-play-style > span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.matchup-identity .club-logo { overflow:hidden; }
+.matchup-identity .logo-fallback { font-size:clamp(8px,2dvh,12px); white-space:nowrap; }
+.matchup-player {
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr) auto;
+ align-items:center;
+ gap:5px;
+ width:100%;
+ min-height:39px;
+ border:1px solid var(--match-accent);
+ padding:2px 5px;
+ background:#111e2bef;
+ text-align:left;
+}
+.matchup-player:hover,.matchup-player:focus-visible { background:var(--surface); }
+.matchup-player img { width:clamp(29px,13dvh,59px); height:auto; image-rendering:pixelated; }
+.matchup-player-info,.matchup-rating { display:grid; gap:2px; }
+.matchup-player-info small,.matchup-rating small { font:8px var(--pixel); color:var(--muted); }
+.matchup-player-info strong { font:700 clamp(10px,1.7vw,18px)/1.15 system-ui; overflow-wrap:anywhere; }
+.matchup-rating { text-align:center; color:var(--match-accent); font:clamp(12px,2.5vw,24px) var(--pixel); }
+:is(#office,.career-clubhouse) .matchup-actions button { margin:0; min-height:34px; padding:4px 9px; }
+@media(max-width:450px) and (orientation:portrait) {
+ :is(#office,.career-clubhouse) .matchup-team .matchup-identity { justify-content:flex-start; }
+ :is(#office,.career-clubhouse) .matchup-identity .club-logo { width:clamp(40px,13vw,60px); height:clamp(40px,13vw,60px); }
+ .matchup-player img { width:24px; }
+ .matchup-player-info small,.matchup-rating small { font-size:7px; }
+}
+
+:is(#office,.career-clubhouse) .matchup-actions { justify-content:flex-end; }
+
+/* The active clubhouse uses one compact header row for the season and navigation. */
+body:not(.is-playing) .shell:has(> #office:not([hidden])) > .mast {
+ min-height: 0;
+ padding-block: 2px 3px;
+ gap: 6px;
+}
+.shell:has(> #office:not([hidden])) > .mast .mast-meta {
+ display: flex;
+ align-items: center;
+ white-space: nowrap;
+}
+.shell:has(> #office:not([hidden])) > .mast .mast-meta > span { display: none; }
+.shell:has(> #office:not([hidden])) > .mast .brand { font-size: 12px; letter-spacing: 0; }
+.shell:has(> #office:not([hidden])) > .mast .mark { width: 30px; height: 28px; font-size: 14px; }
+.shell:has(> #office:not([hidden])) > .mast button {
+ min-height: 30px;
+ padding: 3px 6px;
+ font-size: 9px;
+}
+@media (orientation: portrait), (min-height: 561px) {
+ #office .hero { margin-top: 6px; }
+}
+
+.matchup-identity .matchup-team-rating { color:var(--ink); font-size:clamp(9px,1.5vw,13px); }
+#office #desk .sim-result { display:flex; flex-direction:column; gap:4px; padding:0; }
+.sim-score,.sim-periods { display:flex; justify-content:center; align-items:center; gap:8px; }
+.sim-score .club-logo { width:clamp(34px,13dvh,65px); height:clamp(34px,13dvh,65px); }
+.sim-score strong { font-size:clamp(18px,5vw,32px); color:var(--mint); }
+.sim-periods { flex-wrap:wrap; font-size:10px; color:var(--muted); }
+.sim-periods b { color:var(--ink); }
+.sim-teams { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; padding:2px 6px; }
+.sim-teams section { min-width:0; background:var(--bg); border:1px solid var(--line); padding:4px; }
+.sim-teams h3 { font-size:clamp(10px,1.8vw,16px); margin:0; }
+.sim-teams h3 small,.sim-result footer span { color:var(--muted); font-size:10px; }
+#office .sim-teams p { font-size:10px; margin:3px 0; }
+#office .sim-teams .rows th,#office .sim-teams .rows td { font-size:10px; padding:2px 3px; }
+.sim-teams .rows th:first-child { max-width:14ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#office .sim-result .matchup-actions { margin-top:auto; justify-content:space-between; }
+@media(max-width:390px){
+ :is(#office,.career-clubhouse) .matchup-actions button { padding-inline:5px; font-size:10px; }
+}
+
+.rivalry-link.quiet { min-height:25px; padding:3px 6px; margin:0; font-size:clamp(8px,1.35vw,11px); }
+.rivalry-link[data-rivalry-level].quiet,.rivalry-tier:not([data-rivalry-level="0"]) {
+ color:#ffe59b; background:#30212a; border:1px solid #9a6a50;
+}
+.rivalry-panel .matchup-header { margin-bottom:4px; }
+.rivalry-panel .matchup-header h2 { margin:0; }
+.rivalry-club { display:inline-flex; align-items:center; gap:4px; }
+.rivalry-panel .rivalry-club .club-logo { width:18px; height:18px; margin:0; flex:none; }
+.rivalry-panel .rows { margin:0; }
+.rivalry-panel .rivalry-playoff-record { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.rivalry-panel .rivalry-record-edit { min-height:25px; padding:2px 5px; font:inherit; color:var(--mint); }
+.rivalry-edit-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.rivalry-edit-fields label { display:grid; gap:4px; color:var(--ink); }
+.rivalry-edit-fields input { min-width:0; min-height:36px; padding:4px 6px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-size:16px; }
+.rivalry-panel .roster-note { margin:4px 0; font-size:clamp(8px,1.4vw,11px); }
+.rivalry-tier { display:inline-block; padding:2px 3px; border-radius:2px; font-size:clamp(7px,1.35vw,10px); }

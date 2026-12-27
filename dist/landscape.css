@@ -1,0 +1,114 @@
+/* Keep the entire live match inside the available phone viewport. */
+@media (orientation: landscape) and (max-height: 560px) {
+  body.is-playing {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .is-playing .shell {
+    --safe-top: max(4px, env(safe-area-inset-top, 0px));
+    --safe-right: max(7px, env(safe-area-inset-right, 0px));
+    --safe-bottom: max(5px, env(safe-area-inset-bottom, 0px));
+    --safe-left: max(7px, env(safe-area-inset-left, 0px));
+    --rail: clamp(58px, 11.5vw, 105px);
+    --space: clamp(4px, 1vw, 10px);
+    --score-height: 46px;
+    --message-height: 32px;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  }
+  .is-playing .mast { display: none; }
+  .is-playing #match {
+    --play-height: calc(100vh - var(--safe-top) - var(--safe-bottom));
+    --play-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
+    --field-height: calc(var(--play-height) - var(--score-height) - var(--message-height) - 8px);
+    --field-width: min(720px, calc(var(--field-height) * 1.6551724), calc(100vw - var(--safe-left) - var(--safe-right) - 2 * var(--rail) - 2 * var(--space)));
+    display: grid;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    grid-template-columns: var(--rail) var(--field-width) var(--rail);
+    grid-template-rows: var(--score-height) auto var(--message-height);
+    align-content: center;
+    justify-content: center;
+    column-gap: var(--space);
+    row-gap: 4px;
+  }
+  .is-playing .scoreboard {
+    grid-area: 1 / 2;
+    grid-template-columns: 1fr 1fr 1fr 44px;
+    min-width: 0;
+    padding: 1px 3px 1px 4px;
+    border-width: 2px;
+  }
+  .is-playing .scoreteam { gap: 5px; font-size: 13px; }
+  .is-playing .scoreteam strong { font-size: 24px; }
+  .is-playing .clock { font-size: 16px; }
+  .is-playing .clock span { font-size: 9px; }
+  .is-playing #pause { min-height: 40px; padding: 2px; }
+  .is-playing .fieldwrap {
+    grid-area: 2 / 2;
+    min-width: 0;
+    border-inline-width: 2px;
+  }
+  .is-playing #field { display: block; width: 100%; height: auto; }
+  .is-playing .ticker {
+    grid-area: 3 / 2;
+    min-height: 0;
+    padding: 2px 5px;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 1.08;
+  }
+  .is-playing .ticker strong,
+  .is-playing .ticker span:last-child { font-size: 9px; }
+  .is-playing #call {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .is-playing .controls { display: contents; }
+  .is-playing .controls-copy { display: none; }
+  .is-playing .stick {
+    grid-area: 2 / 1;
+    align-self: center;
+    justify-self: center;
+    --size: min(var(--rail), 92px);
+  }
+  .is-playing .stick::after {
+    content: 'MOVE';
+    position: absolute;
+    inset: auto 0 -19px;
+    text-align: center;
+    color: var(--muted);
+    font: 9px var(--pixel);
+    pointer-events: none;
+  }
+  .is-playing .action-bank {
+    grid-area: 2 / 3;
+    align-self: center;
+    justify-self: center;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .is-playing .round-action { width: min(var(--rail), 65px); height: 53px; font-size: 11px; }
+  .is-playing .round-action.big { width: min(var(--rail), 78px); height: 69px; font-size: 12px; }
+  .is-playing .match-overlay { padding: 4px; }
+  .is-playing .match-overlay>div { min-width: min(250px, 100%); padding: 5px 8px; }
+  .is-playing .match-overlay h2 { font-size: clamp(20px, 5vh, 32px); }
+  .is-playing .match-overlay .kicker { margin-bottom: 3px; }
+  .is-playing .match-overlay p { font-size: 12px; margin: 4px 0; }
+  .is-playing .match-overlay button { min-height: 39px; padding: 5px 8px; font-size: 11px; }
+}
+@media (orientation: landscape) and (max-height: 300px) {
+  .is-playing .shell { --score-height: 40px; --message-height: 29px; }
+  .is-playing #pause { min-height: 34px; }
+  .is-playing .round-action { height: 45px; }
+  .is-playing .round-action.big { height: 51px; }
+  .is-playing .action-bank { gap: 6px; }
+}

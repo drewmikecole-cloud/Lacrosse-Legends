@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101c20">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lacrosse Legends"><link rel="apple-touch-icon" sizes="180x180" href="./legends-player-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./legends-player-192.png"><link rel="manifest" href="./app.webmanifest?v=3">
+<title>Lacrosse Legends</title><meta name="description" content="Play Lacrosse Legends, a touch-friendly pixel lacrosse game with a full league season.">
+<link rel="stylesheet" href="./game.css"><link rel="stylesheet" href="./pixel-ui.css"><link rel="stylesheet" href="./landscape.css"><link rel="stylesheet" href="./lobby.css?v=3">
+<link rel="stylesheet" href="./team-logos.css?v=2">
+<link rel="stylesheet" href="./franchise.css?v=19">
+<link rel="stylesheet" href="./match-presentation.css?v=5"><link rel="stylesheet" href="./app-screen.css?v=6"><link rel="stylesheet" href="./match.css?v=10"><link rel="stylesheet" href="./exhibition.css?v=8"><link rel="stylesheet" href="./field-screen.css?v=16"><link rel="stylesheet" href="./roster.css?v=26"><link rel="stylesheet" href="./broadcast.css?v=8"><link rel="stylesheet" href="./box-score.css?v=11"><link rel="stylesheet" href="./clubhouse.css?v=13"><link rel="stylesheet" href="./clubhouse-panels.css?v=23"><link rel="stylesheet" href="./settings.css?v=11"><link rel="stylesheet" href="./shootaround.css?v=6"><link rel="stylesheet" href="./game-menus.css?v=5">
+<link rel="stylesheet" href="./playoff-bracket.css?v=6">
+<link rel="stylesheet" href="./club-profile.css?v=2">
+<link rel="stylesheet" href="./clubhouse-news.css?v=4">
+<link rel="stylesheet" href="./hall-of-fame.css?v=2">
+<link rel="stylesheet" href="./award-ceremony.css?v=2">
+<link rel="stylesheet" href="./front-screen.css?v=4">
+<link rel="stylesheet" href="./weekly-readiness.css?v=5">
+<link rel="stylesheet" href="./injuries.css?v=2">
+<link rel="stylesheet" href="./team-theme.css?v=4">
+<link rel="stylesheet" href="./career-entry.css?v=15">
+<link rel="stylesheet" href="./college-rankings.css?v=1">
+<link rel="stylesheet" href="./menu-layout.css?v=11">
+<link rel="stylesheet" href="./league-office.css?v=1">
+<link rel="stylesheet" href="./all-star.css?v=2">
+<link rel="stylesheet" href="./history-layout.css?v=4">
+<link rel="stylesheet" href="./draft-broadcast.css?v=1">
+<link rel="stylesheet" href="./scouting-board.css?v=1">
+<link rel="stylesheet" href="./stadium-scene.css?v=1">
+<link rel="stylesheet" href="./goal-spotlight.css?v=1">
+</head>
+<body>
+<dialog class="film-study" id="film-study" aria-labelledby="film-title"><article><header><h2 id="film-title">Film Room</h2><span class="film-opponent"></span></header><div class="film-playback"><canvas width="336" height="166" aria-label="Animated lacrosse film playing on the team room projector"></canvas><p class="film-clip-label"></p></div><div class="film-report" hidden></div><footer><button class="quiet film-skip" type="button">Skip cutscene</button><form method="dialog"><button class="primary film-done" type="submit" hidden>Done</button></form></footer></article></dialog>
+<div id="app-viewport">
+<main class="shell">
+  <header class="mast">
+    <a class="brand" href="./" aria-label="Lacrosse Legends home"><span class="mark">LL</span><span>LACROSSE<br>LEGENDS</span></a>
+    <button id="franchise-inbox" class="quiet" type="button" hidden>Inbox <b hidden></b></button>
+    <div class="mast-meta"><span>FIELD LACROSSE</span><strong id="season-label">SEASON 01</strong></div><button id="career-settings" class="quiet" type="button" hidden>Settings</button><button id="franchise-back" class="quiet" type="button" hidden>Main menu</button><button id="lobby-help" class="quiet" type="button" hidden>How to play</button><button id="return-menu" class="quiet" type="button" hidden>Main menu</button>
+  </header>
+  <section id="front-office" aria-label="Main menu"><canvas id="menu-art" width="480" height="240" aria-hidden="true"></canvas><div id="franchise-panel"></div></section>
+  <section id="office" aria-label="Clubhouse" hidden>
+    <div class="hero">
+      <div id="clubhouse-art" class="hero-art" aria-hidden="true"></div>
+      <div class="hero-copy"><p class="kicker" id="phase">REGULAR SEASON</p><h1 id="headline">Game Day</h1><div class="clubhouse-status"><span id="clubhouse-record" class="clubhouse-record" aria-label="Regular-season record"></span><span id="clubhouse-morale"></span><button id="coach-profile-button" class="quiet" type="button">Coach profile</button></div><p id="summary">Choose a club and start your season.</p></div>
+    </div>
+    <nav class="tabs" aria-label="Clubhouse views">
+      <button data-view="gameday" aria-pressed="true">Game day</button>
+      <button data-view="roster" aria-pressed="false">Roster</button>
+      <button data-view="stories" aria-pressed="false">Stories</button>
+      <button data-view="league" aria-pressed="false">League</button>
+      <button data-view="scouting" aria-pressed="false">Scouting</button>
+      <button data-view="free-agents" aria-pressed="false">Free agents</button>
+      <button data-view="awards" aria-pressed="false">History</button>
+    </nav>
+    <div id="desk-frame"><div id="desk"></div></div>
+    <footer class="foot">2026 league format <span>·</span> Progress saves on this browser</footer>
+  </section>
+  <section id="match" hidden aria-label="Live lacrosse game">
+    <canvas id="stadium-sideline" aria-hidden="true"></canvas>
+    <div class="scoreboard broadcast-score" aria-label="Match scoreboard">
+      <div id="practice-score" hidden><b id="practice-title">Shootaround</b><span id="practice-total">0 goals · 0 shots</span></div>
+      <div class="scoreteam home"><span id="home-code"></span><span class="scoreteam-label"><b id="home-code-short" aria-hidden="true"></b><span id="home-code-record" class="scoreteam-record" hidden></span></span><strong id="home-score">0</strong></div>
+      <div class="scoreteam away"><span id="away-code"></span><span class="scoreteam-label"><b id="away-code-short" aria-hidden="true"></b><span id="away-code-record" class="scoreteam-record" hidden></span></span><strong id="away-score">0</strong></div>
+      <div class="clock"><span id="quarter">Q1</span><b id="game-clock">2:30</b></div>
+      <div class="shotbox">SHOT<span id="shot-clock">:36</span></div>
+      <div class="broadcast-controls"><button id="plays" class="quiet plays-btn" type="button" aria-label="Open playbook" aria-controls="playbook" aria-expanded="false"><span aria-hidden="true">▾</span> Plays</button><button id="midfield-shift" class="quiet" type="button" aria-label="Moves and midfield substitutions" aria-controls="midfield-menu" aria-expanded="false" hidden>Moves</button><button id="warmup-next" class="quiet" type="button" hidden>Next Player</button><button id="warmup-advance" class="primary" type="button" hidden>Advance</button><button id="practice-defender" class="quiet" type="button" aria-pressed="false" hidden>Defender Off</button><button id="timeout" class="quiet" type="button" aria-label="Call timeout">TO 2</button><button id="pause" class="quiet" aria-label="Pause match">Ⅱ</button></div>
+      <div id="live-player-stats" class="live-player-stats" role="group" aria-label="Live player scorecard" hidden>
+        <div id="career-grade" hidden><b id="career-grade-letter" aria-label="Teammate grade">C</b></div>
+        <div class="live-player-identity"><strong id="live-player-name"></strong><div class="live-player-subline"><span id="live-player-context"></span><span id="career-grade-detail" aria-live="polite"></span></div></div>
+        <dl id="live-player-numbers"></dl>
+      </div>
+    </div>
+    <div class="fieldwrap"><canvas id="field" width="480" height="290" aria-label="Lacrosse field"></canvas><div id="match-weather" hidden role="status"></div><div class="field-play-call" id="field-play-call" role="status" hidden><small></small><strong></strong></div>
+      <aside id="goal-spotlight" role="status" hidden><canvas width="54" height="47" aria-hidden="true"></canvas><div><p class="goal-team"></p><p class="goal-call"></p><strong class="goal-scorer"></strong><p class="goal-detail"></p></div><span class="goal-crest" aria-hidden="true"></span></aside>
+      <div id="goal-replay" class="goal-replay" hidden>
+        <strong>Instant replay</strong><button type="button" id="skip-goal-replay" class="quiet">Skip</button>
+      </div>
+      <div id="match-overlay" class="match-overlay" hidden>
+        <div><p id="overlay-kicker" class="kicker">LACROSSE LEGENDS</p><h2 id="overlay-title">Paused</h2>
+        <p id="overlay-info"></p><button id="overlay-button" class="primary">Back</button><button id="practice-exit" type="button" class="quiet" hidden>Main menu</button></div>
+      </div>
+      <div id="playbook" class="playbook" hidden role="dialog" aria-label="Playbook" aria-modal="true">
+        <div class="playbook-card">
+          <header class="playbook-head"><h2>Call a Play</h2><button id="playbook-cancel" class="quiet" type="button"><span aria-hidden="true">▾</span> Close</button></header>
+          <nav class="playbook-tabs" aria-label="Playbook side"><button class="quiet" type="button" id="off-play-label" data-playbook-side="off">Offense</button><button class="quiet" type="button" id="def-play-label" data-playbook-side="def">Defense</button><div id="playbook-pages" class="playbook-pages" hidden><button id="playbook-prev" class="quiet" type="button" aria-label="Previous plays">‹</button><span id="playbook-page" aria-live="polite"></span><button id="playbook-next" class="quiet" type="button" aria-label="Next plays">›</button></div></nav>
+          <div id="playbook-choices" class="play-row"></div>
+          <div class="playbook-foot"><p id="play-tip" class="play-tip"></p><button id="playbook-close" class="primary" type="button">Run Play</button></div>
+        </div>
+      </div>
+      <section id="midfield-menu" class="midfield-menu" aria-label="Live midfield shift" hidden>
+        <header><strong>Midfield shift</strong><button id="midfield-close" type="button" class="quiet">Close</button></header>
+        <p id="midfield-bench-name"></p><div id="midfield-choices"></div>
+      </section>
+    </div>
+    <div id="match-broadcast" class="match-broadcast" role="dialog" aria-modal="true" aria-labelledby="match-broadcast-title" hidden>
+      <article><header><h2 id="match-broadcast-title"></h2></header><div class="broadcast-scene"></div><footer><button class="quiet" type="button" id="broadcast-skip">Continue</button></footer></article>
+    </div>
+    <div id="sub-overlay" class="sub-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="sub-title">
+      <div class="sub-card box-score substitution-sheet">
+        <header><h2 id="sub-title">Paused</h2><div id="sub-score" class="sub-score"></div></header>
+        <nav id="sub-positions" class="sub-positions" aria-label="Filter lineup by position"></nav>
+        <div class="sub-tables">
+          <section aria-label="Starters">
+            <div class="sub-panel-heading"><h3>Lineup</h3></div>
+            <table><thead><tr><th>Player</th><th>Pos</th><th>OVR</th><th id="sub-starter-stat">G / A</th></tr></thead><tbody id="sub-starters"></tbody></table>
+          </section>
+          <section aria-label="Bench">
+            <div class="sub-panel-heading">
+              <h3 id="sub-bench-label">Bench</h3>
+              <div class="sub-pages" id="sub-bench-pages" hidden><button class="quiet" id="sub-bench-prev" type="button" aria-label="Previous bench page">‹</button><span id="sub-bench-count" aria-live="polite"></span><button class="quiet" id="sub-bench-next" type="button" aria-label="Next bench page">›</button></div>
+            </div>
+            <p id="sub-bench-target" class="sub-bench-target"></p>
+            <table><thead><tr><th>Player</th><th>Pos</th><th>OVR</th><th>Move</th></tr></thead><tbody id="sub-bench"></tbody></table>
+          </section>
+        </div>
+        <footer class="sub-actions"><p id="sub-note" role="status"></p><button id="sub-exit" class="quiet" type="button">Exit match</button><button id="sub-timeout" class="quiet" type="button">Timeout</button><button id="sub-sim" class="quiet" type="button" hidden>Sim Rest of Game</button><button id="sub-continue" class="primary" type="button">Resume match</button></footer>
+      </div>
+    </div>
+    <div class="ticker"><strong id="possession">YOUR BALL</strong><span id="call" aria-live="polite">Move into shooting range.</span></div>
+    <div class="controls">
+      <div id="stick" class="stick" aria-label="Drag to move"><span class="stick-indicator">✚</span><span id="knob"></span></div>
+      <p class="controls-copy">Drag to move<br><span id="control-tip">Pull back to aim, then release</span></p>
+      <div class="action-bank"><button id="sprint" class="round-action" type="button" aria-pressed="false" title="Tap to toggle sprint"><span id="sprint-label">Sprint</span><span id="sprint-meter" aria-hidden="true"></span></button><button id="goalie-rush" class="round-action" type="button" hidden>Goalie Rush</button><button id="dodge" class="round-action" title="Tilt sideways to spin dodge">Face Dodge</button><button id="pass" class="round-action">Pass</button><div class="shoot-control"><div id="shot-meter" aria-hidden="true" hidden><span></span></div><button id="shoot" class="round-action big" aria-label="Hold Shoot to aim, release in the green timing window">Shoot</button></div></div>
+    </div>
+  </section>
+</main>
+  <aside id="landscape-match-prompt" role="status" aria-live="polite" hidden><div><strong>Rotate to Play</strong><p>Turn your phone sideways to continue the match.</p></div></aside>
+</div>
+<dialog id="app-install-help" class="game-dialog" aria-labelledby="install-title">
+  <h2 id="install-title">Play full screen</h2>
+  <p>On iPhone, open the game in Safari and use Share, then Add to Home Screen. Turn on Open as Web App if that option appears.</p>
+  <p>Launch Lacrosse Legends from its Home Screen icon to play without Safari's browser controls.</p>
+  <form method="dialog"><button class="primary" type="submit">Got it</button></form>
+</dialog>
+<dialog id="soundtrack-credits" class="game-dialog" aria-labelledby="soundtrack-credits-title">
+  <header><h2 id="soundtrack-credits-title">Music Credits</h2><form method="dialog"><button class="quiet" type="submit">Close</button></form></header>
+  <p>Music by <a href="https://www.silvermansound.com/" target="_blank" rel="noopener">Shane Ivers, Silverman Sound</a>.</p>
+  <ul></ul>
+  <p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0</a>.</p>
+</dialog>
+<dialog id="pregame-jerseys" class="game-dialog" aria-labelledby="pregame-jersey-title">
+  <header><h2 id="pregame-jersey-title">Choose jerseys</h2><form method="dialog"><button class="quiet" type="submit">Back</button></form></header>
+  <div id="pregame-jersey-teams"></div>
+  <footer><span id="pregame-jersey-status" role="status"></span><button class="primary" id="pregame-jersey-start" type="button">Start game</button></footer>
+</dialog>
+<dialog id="game-menu" class="game-dialog" aria-labelledby="game-menu-title">
+  <header><h2 id="game-menu-title"></h2><form method="dialog"><button class="quiet" type="submit">Close</button></form></header>
+  <div class="game-menu-content"></div>
+</dialog>
+<script src="./game-menus.js?v=5" defer></script>
+<script src="./college-season.js?v=3" defer></script>
+<script src="./league.js?v=28" defer></script>
+<script src="./relocation.js?v=2" defer></script>
+<script src="./generated-names.js?v=1" defer></script>
+<script src="./college-rosters.js?v=1" defer></script>
+<script src="./college-division-programs.js?v=2" defer></script>
+<script src="./college-division-rosters.js?v=2" defer></script>
+<script src="./college.js?v=23" defer></script>
+<script src="./college-world.js?v=2" defer></script>
+<script src="./college-rankings.js?v=2" defer></script>
+<script src="./team-defaults.js?v=6" defer></script>
+<script src="./club-identities.js?v=4" defer></script>
+<script src="./jerseys.js?v=8" defer></script>
+<script src="./team-theme.js?v=3" defer></script>
+<script src="./settings.js?v=19" defer></script>
+<script src="./coach-portrait.js?v=3" defer></script>
+<script src="./menu-playlist.js?v=2" defer></script>
+<script src="./stadium-audio.js?v=6" defer></script>
+<script src="./match-weather.js?v=2" defer></script>
+<script src="./save-transfer.js?v=1" defer></script>
+<script src="./franchise.js?v=71" defer></script>
+<script src="./team-logos.js?v=20" defer></script><script src="./aim.js?v=33" defer></script>
+<script src="./pll-rosters.js" defer></script>
+<script src="./plays.js?v=16" defer></script>
+<script src="./special-teams.js?v=3" defer></script>
+<script src="./trades.js?v=19" defer></script>
+<script src="./trade-block.js?v=2" defer></script>
+<script src="./player-cards.js?v=13" defer></script>
+<script src="./starters.js?v=18" defer></script>
+<script src="./real-player-data.js?v=1" defer></script>
+<script src="./real-player-records.js?v=5" defer></script>
+<script src="./player-profiles.js?v=35" defer></script>
+<script src="./training.js?v=3" defer></script>
+<script src="./leaders.js?v=10" defer></script>
+<script src="./morale.js?v=3" defer></script>
+<script src="./awards.js?v=29" defer></script>
+<script src="./contracts.js?v=36" defer></script>
+<script src="./inbox.js?v=1" defer></script>
+<script src="./free-agency.js?v=2" defer></script>
+<script src="./lineup-editor.js?v=4" defer></script>
+<script src="./draft.js?v=16" defer></script>
+<script src="./draft-broadcast.js?v=1" defer></script>
+<script src="./award-icons.js?v=4" defer></script>
+<script src="./coach.js?v=36" defer></script>
+<script src="./coach-record-data.js?v=1" defer></script>
+<script src="./coach-rankings.js?v=3" defer></script>
+<script src="./career-grade.js?v=2" defer></script>
+<script src="./career-stats.js?v=5" defer></script>
+<script src="./team-schedules.js?v=1" defer></script>
+<script src="./career-hub.js?v=15" defer></script>
+<script src="./rivalries.js?v=4" defer></script>
+<script src="./career-chemistry.js?v=2" defer></script>
+<script src="./career.js?v=37" defer></script>
+<script src="./career-entry.js?v=10" defer></script>
+<script src="./career-coach.js?v=3" defer></script>
+<script src="./career-recruiting.js?v=7" defer></script>
+<script src="./expansion.js?v=9" defer></script>
+<script src="./sprites.js?v=9" defer></script>
+<script src="./uniform-art.js?v=1" defer></script>
+<script src="./menu-scene.js?v=2" defer></script>
+<script src="./realism-players.js?v=3" defer></script>
+<script src="./simulation.js?v=18" defer></script>
+<script src="./playoff-bracket.js?v=14" defer></script>
+<script src="./club-profile.js?v=13" defer></script>
+<script src="./club-ratings-settings.js?v=4" defer></script>
+<script src="./coach-ratings.js?v=4" defer></script>
+<script src="./franchise-market.js?v=8" defer></script>
+<script src="./coaching-carousel.js?v=9" defer></script>
+<script src="./goal-replay.js?v=3" defer></script>
+<script src="./hall-of-fame.js?v=2" defer></script>
+<script src="./pro-legacies.js?v=5" defer></script>
+<script src="./award-ceremony.js?v=5" defer></script>
+<script src="./championship-ceremony.js?v=2" defer></script>
+<script src="./team-drills.js?v=3" defer></script>
+<script src="./weekly-readiness.js?v=11" defer></script>
+<script src="./career-readiness.js?v=12" defer></script>
+<script src="./injuries.js?v=5" defer></script>
+<script src="./live-injuries.js?v=6" defer></script>
+<script src="./career-injuries.js?v=6" defer></script>
+<script src="./sprint.js?v=4" defer></script>
+<script src="./match-presentation.js?v=8" defer></script>
+<script src="./film-room.js?v=1" defer></script>
+<script src="./match-checkpoint.js?v=14" defer></script>
+<script src="./player-builds.js?v=1" defer></script>
+<script src="./faceoff-line-change.js?v=2" defer></script>
+<script src="./live-playbook.js?v=5" defer></script>
+<script src="./midfield-shifts.js?v=3" defer></script>
+<script src="./cpu-transactions.js?v=4" defer></script>
+<script src="./clubhouse-news.js?v=5" defer></script>
+<script src="./recruiting.js?v=1" defer></script>
+<script src="./pro-scouting.js?v=2" defer></script>
+<script src="./scouting-board.js?v=3" defer></script>
+<script src="./college-world-ui.js?v=3" defer></script>
+<script src="./stadium-scene.js?v=2" defer></script>
+<script src="./goal-spotlight.js?v=2" defer></script>
+<script src="./all-star.js?v=3" defer></script>
+<script src="./playoff-week.js?v=1" defer></script>
+<script src="./game.js?v=204" defer></script>
+<script src="./substitutions.js?v=24" defer></script>
+<script src="./app-screen.js?v=14" defer></script>
+</body></html>

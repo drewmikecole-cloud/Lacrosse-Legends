@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carolina playoff record · Lacrosse Legends</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #141b24; color: #f0f5fa; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 34rem; margin: 1rem; padding: 1.25rem; border: 1px solid #526174; background: #202c3a; }
+    h1 { margin-top: 0; font-size: 1.35rem; }
+    a { color: #a1e5cb; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Carolina vs. Utah playoff record</h1>
+    <p id="result" role="status">Checking Franchise Slot 1…</p>
+    <a href="./">Return to Lacrosse Legends</a>
+  </main>
+  <script>
+    'use strict';
+
+    function restoreResult() {
+      const url = new URL(location.href);
+      if (url.hash !== '#slot-1-car-ut-0-1') return 'Open your repair link in the browser where you play.';
+
+      const saveKey = 'lacrosse-legends-franchises-v1';
+      const saves = JSON.parse(localStorage.getItem(saveKey));
+      const slot = saves?.slots?.[0];
+      if (saves?.version !== 1 || slot?.club !== 'CAR') {
+        return 'Carolina Chaos Franchise Slot 1 was not found in this browser.';
+      }
+
+      const series = slot.rivalryArchive?.['CAR|UT'];
+      if (series?.first !== 'CAR' || series.second !== 'UT' || series.playoffs !== 1) {
+        return 'This save does not have the expected single archived playoff game against Utah.';
+      }
+
+      if ((series.playoffDecisions ?? 0) === 0) {
+        series.playoffDecisions = 1;
+        series.firstPlayoffWins = 0;
+        localStorage.setItem(saveKey, JSON.stringify(saves));
+      } else if (series.playoffDecisions !== 1 || series.firstPlayoffWins !== 0) {
+        return 'This save already has a different result recorded for the archived game.';
+      }
+
+      return 'Carolina’s archived playoff record against Utah is now 0–1. Open Rivalries in Franchise Slot 1 to see it.';
+    }
+
+    const result = document.getElementById('result');
+    try { result.textContent = restoreResult(); }
+    catch { result.textContent = 'The save could not be read or written in this browser.'; }
+  </script>
+</body>
+</html>

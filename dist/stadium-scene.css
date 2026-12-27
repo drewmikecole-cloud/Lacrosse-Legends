@@ -1,0 +1,24 @@
+/* The sideline rail occupies the scoreboard grid area. It never sizes the field row. */
+#match #stadium-sideline {
+ position:absolute;
+ grid-area:score;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ image-rendering:pixelated;
+}
+body.is-playing #match:not(.is-shootaround):not(.is-team-practice) .broadcast-score {
+ width:min(540px,calc(100% - clamp(76px,23vw,142px)));
+}
+body.is-playing #match.is-warmup .broadcast-score {
+ width:min(560px,calc(100% - clamp(70px,20vw,136px)));
+}
+@media (orientation:landscape) and (max-width:630px) {
+ #match .broadcast-score .scoreteam { gap:2px; padding-inline:3px; }
+ #match .broadcast-score .scoreteam strong { font-size:19px; }
+ #match .broadcast-score .club-logo { width:20px; height:20px; }
+ #match .broadcast-controls :is(#plays,#midfield-shift) { min-width:40px; width:auto; padding-inline:3px; }
+ #match .broadcast-controls #timeout { min-width:30px; }
+ #match .broadcast-controls #pause { min-width:26px; }
+}

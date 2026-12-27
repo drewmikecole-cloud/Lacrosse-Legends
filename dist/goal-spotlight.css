@@ -1,0 +1,27 @@
+
+#goal-spotlight{
+ position:absolute;z-index:5;pointer-events:none;overflow:hidden;isolation:isolate;
+ inset-inline-start:50%;inset-block-end:clamp(37px,14dvh,70px);
+ transform:translateX(-50%);
+ display:grid;grid-template-columns:minmax(46px,22%) minmax(0,1fr) auto;align-items:center;gap:clamp(3px,1.3vw,13px);
+ width:min(520px,62%);padding:clamp(3px,1.4dvh,10px);
+ color:#fffdf4;background:linear-gradient(114deg,var(--match-color),#101b2a 61%);
+ border:1px solid var(--match-edge);border-bottom:3px solid var(--match-accent);box-shadow:0 5px 0 #0a12268a;
+ animation:goal-spotlight-in .28s ease-out both;
+}
+#goal-spotlight[hidden]{display:none}
+#goal-spotlight::before{content:"";position:absolute;z-index:-1;inset:-74% 11% -60% -16%;
+ border:2px solid var(--match-edge);transform:rotate(-21deg);border-radius:40%;opacity:.55}
+#goal-spotlight canvas{max-width:100%;width:clamp(44px,19dvh,89px);image-rendering:pixelated;justify-self:center}
+#goal-spotlight .goal-crest{display:grid;place-items:center}
+#goal-spotlight .goal-crest .club-logo{width:clamp(25px,12dvh,53px);height:clamp(25px,12dvh,53px)}
+#goal-spotlight p{margin:0}
+.goal-call{font:clamp(16px,6.4dvh,34px)/1.05 var(--pixel);color:#fff}
+.goal-team,.goal-detail{font:clamp(8px,2.7dvh,12px)/1.2 var(--pixel);color:var(--match-accent)}
+.goal-scorer{display:block;font:700 clamp(11px,3.9dvh,22px)/1.15 system-ui;color:#fff}
+.goal-team,.goal-scorer{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes goal-spotlight-in{
+ from{opacity:0;transform:translate(-50%,10px) scale(.97)}
+ to{opacity:1;transform:translate(-50%,0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){#goal-spotlight{animation:none}}

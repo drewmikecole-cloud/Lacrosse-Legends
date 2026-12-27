@@ -1,0 +1,34 @@
+.club-logo {
+  position: relative;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  vertical-align: middle;
+}
+.club-logo canvas {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.club-logo[data-club-logo="KYS"] canvas { image-rendering: auto; }
+.club-logo[data-logo-state="ready"] canvas { display: block; }
+.club-logo[data-logo-state="ready"] .logo-fallback { display: none; }
+.fixture .club-logo { width: 50px; height: 48px; }
+.scoreteam .club-logo {
+  width: 30px;
+  height: 30px;
+  vertical-align: middle;
+}
+.scoreteam > span { display: inline-flex; align-items: center; }
+@media (orientation: landscape) and (max-height: 560px) {
+  #office .fixture .club-logo { width: 36px; height: 33px; }
+  .scoreteam .club-logo { width: 25px; height: 25px; }
+}
+@media (max-width: 620px) and (orientation: portrait) {
+  .scoreteam .club-logo { width: 26px; height: 26px; }
+}

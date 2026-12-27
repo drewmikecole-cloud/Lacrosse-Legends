@@ -1,0 +1,55 @@
+body.is-playing #match.is-shootaround .broadcast-score {
+  grid-template-columns:minmax(0,1fr) auto;
+  width:min(380px,calc(100% - 24px));
+}
+#match.is-shootaround .broadcast-score > .scoreteam,
+#match.is-shootaround .broadcast-score > .clock,
+#match.is-shootaround .broadcast-score > .shotbox,
+#match.is-shootaround #timeout,
+#match.is-shootaround #plays,
+#match.is-shootaround #pass { display:none; }
+#match #practice-defender {
+ pointer-events:auto;
+ padding-inline:7px;
+ min-width:104px;
+ font-size:10px;
+}
+#match #practice-defender[aria-pressed=true] {
+ color:var(--shade);
+ background:var(--mint);
+}
+#practice-score {
+  display:grid;
+  justify-items:center;
+  gap:4px;
+  padding:5px;
+  color:var(--mint);
+}
+#practice-score b { font:clamp(11px,3vw,16px) var(--pixel); }
+#practice-score span { color:var(--ink); font:12px system-ui; }
+#match.is-shootaround .ticker { grid-template-columns:auto minmax(0,1fr); }
+#match.is-shootaround #call { font-size:11px; }
+
+body.is-playing #match.is-team-practice .broadcast-score {
+  grid-template-columns:minmax(0,1fr) 36px auto;
+  width:min(335px,calc(100% - 24px));
+}
+#match.is-team-practice .broadcast-score > .scoreteam,
+#match.is-team-practice .broadcast-score > .clock,
+#match.is-team-practice #timeout { display:none; }
+#office .matchup-actions { display:flex; flex-wrap:wrap; gap:6px; }
+
+body.is-playing #match.is-warmup .broadcast-score { width:min(560px,calc(100% - 20px)); }
+#match.is-warmup #practice-title { font-size:clamp(9px,3.4dvh,15px); }
+#match.is-warmup #practice-total { font-size:clamp(9px,2.8dvh,12px); }
+#match.is-warmup #practice-score{min-width:0;justify-items:start;padding-inline:7px}
+#match.is-warmup #practice-total{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#match.is-warmup .broadcast-controls{display:flex;gap:4px}
+#match :is(#warmup-next,#warmup-advance){
+ pointer-events:auto;min-height:38px;padding:4px 8px;white-space:nowrap;
+ font:clamp(9px,2.8dvh,12px) var(--pixel)
+}
+#match #warmup-advance{background:var(--mint);border-color:var(--mint);color:var(--bg)}
+@media (orientation:landscape) and (max-height:300px){
+ #match :is(#warmup-next,#warmup-advance){min-height:31px;padding-inline:5px}
+}

@@ -1,0 +1,96 @@
+#office #desk:has(> .scout-sheet) {
+ block-size:100%;
+ grid-template-rows:minmax(0,1fr);
+}
+#office #desk > .scout-sheet {
+ display:grid;
+ grid-template-rows:auto minmax(0,1fr) auto;
+ min-block-size:0;
+ gap:5px;
+ padding:5px;
+}
+.scout-sheet .lobby-card-header,.scout-footer {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:4px;
+ padding:3px 5px;
+ background:var(--surface);
+}
+#office .scout-sheet .lobby-card-header h2 { margin:0; font:clamp(12px,3.2dvh,22px) var(--pixel); }
+.scout-budget { display:flex; justify-content:end; flex-wrap:wrap; gap:2px 8px; color:var(--muted); font:clamp(8px,2.5dvh,12px)/1.2 var(--pixel); }
+.scout-budget b { color:var(--signal); }
+.scout-columns { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.45fr); gap:5px; min-height:0; }
+.scout-sidebar,.scout-detail { background:var(--bg); border:1px solid var(--line); min-width:0; min-height:0; padding:4px; }
+.scout-sidebar { display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; gap:3px; }
+.scout-list-tabs,.scout-detail-tabs,.prospect-actions { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:3px; }
+.scout-sheet :is(.quiet,.primary,select) {
+ min-width:0;
+ min-height:var(--menu-control);
+ padding:2px 4px;
+ font:clamp(8px,2.55dvh,12px)/1.2 var(--pixel);
+}
+.scout-sheet select { color:var(--ink); background:var(--surface); border:1px solid var(--line); width:100%; }
+#office .scout-sheet .quiet[aria-pressed=true] { color:var(--shade,var(--bg)); background:var(--signal); border-color:var(--mint); }
+.scout-list { display:grid; align-content:start; gap:2px; min-height:0; overflow:auto; }
+#office .scout-sheet .scout-row { display:grid; grid-template-columns:4ch minmax(0,1fr) auto; align-items:center; gap:3px; text-align:left; width:100%; }
+.scout-row b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.scout-row small { white-space:nowrap; font-size:.9em; }
+.scout-row i { font-style:normal; }
+.scout-position { font-size:.83em; }
+.scout-pager { display:flex; justify-content:center; align-items:center; gap:5px; font:10px var(--pixel); }
+.scout-pager button { width:30px; }
+.scout-detail { display:grid; gap:4px; align-content:start; overflow:auto; overscroll-behavior:contain; }
+.scout-detail .prospect-player {
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr);
+ align-items:center;
+ gap:6px;
+ padding:3px 5px;
+ border-inline-start:2px solid var(--team-edge,var(--line));
+ background:linear-gradient(100deg,var(--team-wash,var(--surface)),var(--surface));
+}
+.prospect-player img { width:clamp(29px,12dvh,62px); aspect-ratio:1; image-rendering:pixelated; }
+.prospect-player :is(span,small),.scout-footer { color:var(--muted); font-size:clamp(9px,2.6dvh,13px); }
+.prospect-player h3 { margin:1px 0; color:var(--ink); font:clamp(11px,3.4dvh,23px)/1.15 var(--pixel); overflow-wrap:anywhere; }
+.recruit-race,.recruit-contact,.scout-stat-groups section,.pro-scout-overview { background:var(--surface); padding:3px 5px; }
+.recruit-race div,.recruit-contact > div:first-child { display:flex; justify-content:space-between; align-items:center; gap:4px; font-size:clamp(9px,2.75dvh,13px); }
+.recruit-race meter { display:block; width:100%; height:8px; margin-top:1px; accent-color:var(--signal); }
+.recruit-contact .prospect-actions { margin-top:3px; }
+#office .scout-sheet :is(.prospect-empty,.scout-overall,.pro-scout-overview p) { margin:0; font-size:clamp(9px,2.7dvh,13px); }
+.scout-grades { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; }
+.scout-stats { display:grid; gap:3px; }
+.scout-stat-groups h4 { color:var(--mint); margin:0 0 3px; font:clamp(8px,2.7dvh,12px) var(--pixel); }
+.scout-stat-groups dl { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:3px; margin:0; text-align:center; font-size:clamp(8px,2.6dvh,13px); }
+.scout-stat-groups dt { color:var(--muted); }
+.scout-stat-groups dd { margin:1px 0 0; color:var(--ink); }
+.scout-footer button { flex:none; }
+@media (orientation:landscape) and (max-height:475px) {
+ #office #desk > .scout-sheet { gap:3px; padding:3px; }
+ .scout-sidebar,.scout-detail { gap:2px; padding:2px; }
+ .scout-sheet :is(.quiet,.primary,select) { min-height:20px; }
+ .scout-sheet .scout-row { min-height:19px; }
+ .scout-detail .prospect-player { padding-block:1px; }
+ .prospect-player :is(span,small) { display:block; }
+}
+@media (orientation:portrait) and (max-width:550px) {
+ .scout-columns { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(120px,1fr) minmax(0,1.15fr); }
+ .scout-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .scout-sheet :is(.quiet,.primary,select) { min-height:23px; }
+}
+
+.scout-grades button { display:flex; align-items:center; justify-content:space-between; gap:3px; }
+.scout-grades button b { color:var(--signal); }
+@media (orientation:landscape) and (max-height:355px) {
+ .scout-grades { grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; }
+ .scout-grades button { display:grid; place-content:center; gap:0; padding:1px; font-size:clamp(7px,2.55dvh,9px); }
+ .scout-detail .prospect-player :is(span,small) { font-size:9px; line-height:1.1; }
+ .scout-detail .prospect-player h3 { font-size:11px; line-height:1.12; }
+}
+
+#office .scout-sheet .scout-row { min-height:24px; }
+#office .scout-grades button[data-known=true] { opacity:1; background:var(--panel); }
+.scout-source { display:inline-block; margin-inline-start:6px; color:var(--mint); font-size:clamp(9px,2.7dvh,13px); }
+@media (orientation:landscape) and (max-height:475px) {
+ #office .scout-sheet .scout-row { min-height:19px; }
+}

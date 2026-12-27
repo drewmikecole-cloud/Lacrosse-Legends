@@ -1,0 +1,244 @@
+#office .playoff-card {
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+ padding:6px;
+ background:linear-gradient(155deg,#243945,var(--bg) 56%);
+}
+.playoff-bracket {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.18fr) repeat(2,minmax(0,1fr));
+ flex:1;
+ gap:clamp(3px,1vw,10px);
+ align-items:stretch;
+}
+.bracket-round { display:flex; flex-direction:column; min-width:0; }
+.bracket-round header { text-align:center; padding:3px 0; }
+.bracket-round header > span { color:var(--muted); font-size:8px; }
+#office .bracket-round h3 { font-size:clamp(8px,1.25vw,12px); margin:0; }
+.bracket-round h3 abbr { display:none; text-decoration:none; }
+.bracket-games { display:flex; flex:1; flex-direction:column; justify-content:space-evenly; gap:5px; }
+.bracket-game {
+ position:relative;
+ min-width:0;
+ background:#121e29;
+ border:1px solid #587483;
+}
+.bracket-game.next { outline:1px solid var(--mint); }
+.bracket-game::after {
+ content:"";
+ position:absolute;
+ inset-block-start:50%;
+ width:clamp(3px,1vw,10px);
+ border-top:1px solid #587483;
+}
+.left .bracket-game::after { inset-inline-start:100%; }
+.right .bracket-game::after { inset-inline-end:100%; }
+.championship .bracket-game::after { display:none; }
+.championship .bracket-game { border-color:var(--signal); }
+.championship h3 { color:var(--signal); }
+.bracket-team {
+ min-height:27px;
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr) auto;
+ align-items:center;
+ gap:2px;
+ padding:1px 3px;
+ font-size:clamp(8px,1.2vw,11px);
+}
+.bracket-team + .bracket-team { border-top:1px solid #ffffff25; }
+.bracket-team.winner { background:#254538; color:var(--mint); }
+.bracket-team.user-club .bracket-seed,.bracket-team.user-club b { color:var(--mint); }
+.bracket-team.pending,.bracket-seed { color:var(--muted); }
+.bracket-club { display:flex; flex-wrap:wrap; align-items:center; column-gap:2px; min-width:0; }
+.bracket-club b { white-space:nowrap; }
+.bracket-club small { font-size:6px; color:var(--signal); }
+.bracket-team .club-logo { width:clamp(13px,2.5vw,25px); height:clamp(13px,2.5vw,25px); }
+#office .bracket-status { margin:0; color:var(--muted); text-align:center; font-size:10px; }
+@media(max-width:890px){
+ .bracket-round h3 > span { display:none; }
+ .bracket-round h3 abbr { display:inline; }
+}
+@media(max-width:460px){
+ .bracket-team { padding-inline:1px; }
+ .bracket-club { flex-direction:column; gap:1px; }
+}
+
+#office #desk .gameday-playoffs {
+ grid-template-rows:auto minmax(min-content,1fr) auto auto;
+}
+.gameday-bracket {
+ --bracket-gap:clamp(4px,1.2vw,12px);
+ --bracket-line:#648fa6;
+ display:flex;
+ flex-direction:column;
+ min-width:0;
+ padding:5px 7px 7px;
+ background:radial-gradient(ellipse at 50% 10%,#244766,#132637 80%);
+}
+#office #gameday-bracket-title { margin:0; text-align:center; color:#c5eaf4; font:clamp(10px,1.7vw,14px)/1.2 var(--pixel); }
+.gameday-bracket .playoff-bracket { gap:var(--bracket-gap); }
+.gameday-bracket .bracket-games { position:relative; justify-content:center; }
+.gameday-bracket .bracket-round header {
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ min-height:25px;
+ padding:2px 0;
+}
+.gameday-bracket .bracket-game {
+ background:#142a3d;
+ border-color:var(--bracket-line);
+}
+.gameday-bracket .championship .bracket-game { border-color:#edc678; }
+.gameday-bracket .championship header > span { display:flex; align-items:center; gap:3px; }
+.gameday-bracket .championship .award-icon { margin:0; }
+.gameday-bracket .bracket-game::after {
+ width:var(--bracket-gap);
+ border-color:var(--bracket-line);
+ pointer-events:none;
+}
+:is(.gameday-bracket,.bracket-standard) .outer .bracket-games:has(.bracket-game:nth-child(2)) {
+ display:grid;
+ grid-template-rows:repeat(2,minmax(min-content,1fr));
+ align-items:center;
+ justify-content:stretch;
+}
+:is(.gameday-bracket,.bracket-standard) .outer .bracket-games:has(.bracket-game:nth-child(2)) .bracket-game::after { width:calc(var(--bracket-gap) / 2); }
+:is(.gameday-bracket,.bracket-standard) .outer .bracket-games:has(.bracket-game:nth-child(2))::before,
+:is(.gameday-bracket,.bracket-standard) .outer .bracket-games:has(.bracket-game:nth-child(2))::after {
+ content:"";
+ position:absolute;
+ pointer-events:none;
+}
+:is(.gameday-bracket,.bracket-standard) .outer .bracket-games:has(.bracket-game:nth-child(2))::before {
+ inset-block:calc(25% - 1px);
+ border-inline-start:1px solid var(--bracket-line);
+}
+.gameday-bracket .outer .bracket-games:has(.bracket-game:nth-child(2))::after {
+ inset-block-start:50%;
+ width:calc(var(--bracket-gap) / 2);
+ border-top:1px solid var(--bracket-line);
+}
+:is(.gameday-bracket,.bracket-standard) .left .bracket-games::before,:is(.gameday-bracket,.bracket-standard) .left .bracket-games::after {
+ inset-inline-start:calc(100% + var(--bracket-gap) / 2);
+}
+:is(.gameday-bracket,.bracket-standard) .right .bracket-games::before,:is(.gameday-bracket,.bracket-standard) .right .bracket-games::after {
+ inset-inline-end:calc(100% + var(--bracket-gap) / 2);
+}
+.playoff-bracket.bracket-standard {
+ --bracket-gap:clamp(4px,1.2vw,12px);
+ --bracket-line:#648fa6;
+ gap:var(--bracket-gap);
+}
+.bracket-standard .bracket-games { position:relative; justify-content:center; }
+.bracket-standard .bracket-round header { display:grid; align-content:center; min-height:29px; padding:1px 0; }
+.bracket-standard .bracket-game::after {
+ width:var(--bracket-gap);
+ border-color:var(--bracket-line);
+ pointer-events:none;
+}
+:is(.gameday-bracket,.bracket-standard) .outer .bracket-games:has(.bracket-game:nth-child(2)) { gap:0; }
+@media (max-height:350px) {
+ .bracket-standard .bracket-round header { min-height:22px; }
+ #office .bracket-standard .bracket-team { min-height:16px; padding-block:0; }
+ .bracket-standard .bracket-team .club-logo { width:13px; height:13px; }
+}
+.gameday-bracket .bracket-team {
+ min-height:21px;
+ padding:1px 3px;
+}
+#office .gameday-bracket .bracket-team.winner { background:#244c46; }
+.gameday-bracket .bracket-team .club-logo { width:clamp(12px,1.9vw,20px); height:clamp(12px,1.9vw,20px); }
+
+#office #desk .gameday-playoffs .matchup-team {
+ grid-template-rows:auto auto;
+ padding:3px 6px;
+ border-top-width:2px;
+}
+#office .gameday-playoffs .matchup-identity .club-logo {
+ width:clamp(24px,6vw,44px);
+ height:clamp(24px,6vw,44px);
+}
+.gameday-playoffs .matchup-identity .matchup-copy { gap:3px; }
+.gameday-playoffs .matchup-identity strong { font-size:clamp(10px,2vw,17px); }
+.gameday-playoffs .matchup-identity small { font-size:clamp(8px,1.4vw,12px); }
+.gameday-playoffs .matchup-player { min-height:23px; padding:1px 4px; }
+.gameday-playoffs .matchup-player img { width:20px; }
+.gameday-playoffs .matchup-player-info,.gameday-playoffs .matchup-rating { display:flex; align-items:center; gap:4px; }
+.gameday-playoffs .matchup-rating { font-size:11px; }
+#office .gameday-playoffs .matchup-vs { top:30%; width:21px; border-width:1px; font-size:8px; }
+
+@media (max-width:460px) and (orientation:portrait) {
+ .gameday-bracket { padding-inline:4px; }
+ .gameday-bracket .bracket-team { padding-inline:1px; }
+ .gameday-bracket .bracket-club { flex-direction:row; }
+ .gameday-bracket .championship header > span { font-size:0; }
+}
+@media (orientation:landscape) and (max-height:500px) {
+ .gameday-bracket { padding-block:3px 5px; }
+ .gameday-bracket .bracket-round header { min-height:22px; }
+ .gameday-bracket .bracket-team { min-height:16px; }
+ #office .gameday-playoffs .matchup-header,#office .gameday-playoffs .matchup-actions { padding-block:2px; }
+ #office .gameday-playoffs .matchup-actions button { min-height:26px; font-size:10px; }
+}
+
+@media (max-width:620px), (orientation:landscape) and (max-height:560px) {
+ .gameday-playoffs .matchup-identity .matchup-style-slot { display:none; }
+}
+
+.ncaa-bracket{display:grid;gap:3px;padding:3px 5px;min-width:0}
+.ncaa-round-bar,.ncaa-bracket-foot{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);font:clamp(8px,2.6dvh,11px) var(--pixel)}
+.ncaa-round-bar strong{min-width:min(210px,56%);text-align:center;color:var(--ink)}
+.ncaa-bracket button.quiet{min-height:21px;min-width:26px;padding:0 3px;font-size:13px}
+.ncaa-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.ncaa-match{border:1px solid var(--line);background:var(--surface);padding:2px 4px;min-width:0}
+.ncaa-match.mine{border-color:var(--mint)}
+.ncaa-match header{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:var(--muted);font:clamp(8px,2.4dvh,11px) var(--pixel)}
+.ncaa-team,.ncaa-team button{display:flex;align-items:center;gap:4px;width:100%;text-align:left;font:700 clamp(9px,2.7dvh,12px)/1.15 system-ui;color:var(--ink)}
+.ncaa-team .club-logo{width:15px;height:15px}
+.ncaa-team b{margin-left:auto}
+.ncaa-team small{color:var(--muted)}
+.ncaa-team.won b{color:var(--mint)}
+.gameday-bracket:has(.ncaa-bracket)>h3{display:none}
+
+
+#office #desk .idle-playoff-week .matchup-actions { justify-content:flex-end; }
+.idle-playoff-content {
+ display:grid;
+ grid-template-rows:auto minmax(0,1fr);
+ min-height:0;
+ gap:4px;
+ padding:3px 5px;
+}
+#office .idle-playoff-content p {
+ margin:0;
+ font-size:clamp(8px,1.5vw,12px);
+}
+.idle-playoff-content p b { color:var(--mint); }
+.idle-playoff-rounds {
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ gap:4px;
+ min-height:0;
+}
+.idle-playoff-rounds:has(> :nth-child(2)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.idle-playoff-rounds section { min-width:0; padding:3px; border:1px solid var(--line); background:var(--surface); }
+#office .idle-playoff-rounds h3 { margin:0 0 2px; font-size:clamp(8px,1.5vw,13px); }
+.idle-playoff-rounds ul { display:grid; gap:2px; padding:0; margin:0; list-style:none; }
+.idle-playoff-rounds li {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ align-items:center;
+ gap:3px;
+ padding:2px 3px;
+ border:1px solid var(--line);
+ background:var(--panel);
+ font-size:clamp(8px,1.35vw,12px);
+}
+.idle-playoff-team { display:flex; align-items:center; gap:2px; min-width:0; }
+.idle-playoff-team b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:normal; }
+.idle-playoff-team strong { flex:none; margin-inline-start:auto; color:var(--mint); }
+.idle-playoff-team .club-logo { width:clamp(12px,4dvh,21px); height:clamp(12px,4dvh,21px); flex:none; }
+.idle-playoff-rounds small { color:var(--muted); font-size:clamp(7px,1.25vw,10px); }

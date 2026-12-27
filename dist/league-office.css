@@ -1,0 +1,59 @@
+
+#franchise-inbox {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ flex:none;
+ min-height:26px;
+ padding:2px 6px;
+ font-size:clamp(8px,1.55vw,12px);
+ white-space:nowrap;
+}
+#franchise-inbox[hidden],#franchise-inbox b[hidden] { display:none; }
+#franchise-inbox b {
+ min-width:15px;
+ padding:2px 3px;
+ background:#ffd780;
+ color:#211c13;
+ text-align:center;
+ font-size:9px;
+}
+.inbox-content { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:6px; }
+.inbox-list { display:grid; align-content:start; gap:3px; }
+.inbox-list > button {
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr) auto;
+ align-items:center;
+ gap:4px;
+ text-align:left;
+ padding:3px 5px;
+ font-size:clamp(8px,1.45vw,12px);
+}
+.inbox-list > button > span { grid-column:2; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.inbox-list button[aria-pressed=true] { border-color:var(--mint); color:var(--mint); }
+.inbox-list i { width:6px; height:6px; background:#ffd780; grid-column:1; }
+.inbox-list small { font-size:.82em; color:var(--muted); white-space:nowrap; }
+.inbox-message { padding:6px; border:1px solid var(--line); background:var(--surface); font-size:clamp(9px,1.6vw,13px); }
+.inbox-message h3,.inbox-message p { margin:0 0 5px; }
+.inbox-message footer { display:flex; flex-wrap:wrap; gap:4px; }
+.inbox-message footer button { min-height:26px; padding:2px 5px; font-size:inherit; }
+.upcoming-league-settings .offseason-playoff-format { justify-content:start; }
+.bracket-play-in {
+ display:grid;
+ grid-template-columns:auto repeat(2,minmax(0,1fr));
+ align-items:center;
+ gap:3px;
+}
+.bracket-play-in h3 { margin:0; font-size:clamp(8px,1.4vw,12px); }
+.bracket-play-in .bracket-game { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.bracket-play-in .bracket-game::after { display:none; }
+.bracket-play-in .bracket-team + .bracket-team { border-top:0; border-inline-start:1px solid #ffffff25; }
+@media (max-height:350px) {
+ .bracket-play-in .bracket-team { min-height:17px; }
+ .history-bracket-body:has(.bracket-play-in) { gap:2px; }
+ .history-bracket-body:has(.bracket-play-in) .bracket-games { gap:3px; }
+ .history-bracket-body:has(.bracket-play-in) .playoff-bracket .bracket-team { min-height:16px; padding-block:0; }
+ .history-bracket-body:has(.bracket-play-in) .playoff-bracket .club-logo { width:13px; height:13px; }
+ #office .inbox-list > button { min-height:24px; }
+}

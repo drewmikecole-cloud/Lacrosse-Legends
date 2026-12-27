@@ -1,0 +1,16 @@
+# Local credentials and host configuration
+.openai/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local saves and tooling
+lacrosse-legends-backup*.json
+lacrosse-legends-save*.json
+Lacrosse-Legends-*.json
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db

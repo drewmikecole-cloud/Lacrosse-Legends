@@ -1,0 +1,40 @@
+.club-profile-link,.club-player-link,button.bracket-team {
+ border:0;
+ background:transparent;
+ box-shadow:none;
+ color:inherit;
+ font:inherit;
+}
+.club-profile-link,.club-player-link { display:inline-flex; align-items:center; gap:5px; text-align:left; }
+button.club-profile-link,button.club-player-link { padding:1px 3px; }
+.matchup-identity.club-profile-link { border-radius:4px; }
+.club-profile-link:hover,.club-player-link:hover,button.bracket-team:hover { background:#ffffff14; }
+button.bracket-team { width:100%; text-align:left; font-size:clamp(8px,1.2vw,11px); }
+button.bracket-team:focus-visible { outline-offset:-2px; }
+#office .club-profile { display:flex; flex-direction:column; gap:4px; }
+.club-profile .lobby-card-header > div { display:flex; align-items:center; gap:6px; min-width:0; }
+.club-profile .lobby-card-header .club-logo { width:31px; height:31px; flex:none; }
+#office .club-profile .lobby-card-header h2 { margin:0; font-size:clamp(12px,2.4vw,20px); }
+.club-profile-summary {
+ display:grid; grid-template-columns:minmax(0,2fr) 1fr 1fr; gap:5px;
+ padding:4px 6px; border-left:4px solid var(--club-jersey); background:var(--bg);
+}
+.club-profile-summary > div { display:grid; gap:3px; }
+.club-profile-summary span { color:var(--muted); font-size:9px; }
+.club-profile-summary strong { font-size:clamp(10px,1.8vw,15px); }
+.club-player-link img { height:22px; width:22px; flex:none; image-rendering:pixelated; }
+#office .club-profile .rows :is(th,td) { padding:2px 4px; font-size:clamp(9px,1.5vw,12px); }
+.club-profile .lobby-pager { margin-top:auto; }
+#office .clubhouse-team-link { padding:0; }
+.clubhouse-team-link:focus-visible { outline-offset:2px; }
+.club-profile-actions { flex:none; }
+#office .relocation-card { display:grid; align-content:center; gap:5px; }
+.relocation-card h2,.relocation-card .roster-note,.relocation-card .lobby-pager { margin:0; }
+.relocation-cities { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
+.relocation-cities .quiet { min-height:29px; padding:3px 5px; font-size:clamp(9px,1.7vw,13px); }
+.relocation-cities .quiet[aria-pressed=true] { border-color:var(--mint); color:var(--mint); }
+.relocation-card footer { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 8px; padding:0; }
+.relocation-card footer .primary { min-height:30px; padding:3px 7px; font-size:11px; }
+@media (orientation:portrait) and (max-width:500px) {
+ .relocation-cities { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}

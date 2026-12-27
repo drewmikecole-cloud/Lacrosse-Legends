@@ -1,0 +1,57 @@
+html,body{touch-action:manipulation}
+#match{touch-action:none;-webkit-touch-callout:none}
+#match .scoreboard{grid-template-columns:1fr 1fr 1fr 52px 42px}
+.shotbox{color:var(--signal);font:10px var(--pixel);text-align:center}
+#shot-clock{display:block;font-size:17px;margin-top:3px}
+#match .ticker{grid-template-columns:auto minmax(0,1fr)}
+#match .ticker #call{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.playbook{position:absolute;inset:0;z-index:4;display:grid;justify-items:center;align-items:end;padding:6px 8px max(12px,env(safe-area-inset-bottom));background:#071a1a48}
+.playbook-card{width:min(580px,calc(100% - 90px));max-height:100%;overflow:auto;background:var(--panel);border:2px solid var(--line);border-radius:7px;padding:7px;display:grid;gap:5px;box-shadow:0 5px 18px #08161abf}
+.playbook-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.playbook-head h2{font:clamp(12px,3dvh,18px) var(--pixel);color:var(--ink);margin:0}
+.playbook-tabs{display:flex;align-items:center;gap:5px}
+.playbook-pages{margin-left:auto;display:flex;align-items:center;justify-content:end;gap:4px;white-space:nowrap;font:10px var(--pixel)}
+.playbook-pages button{min-width:28px;padding-inline:4px}
+.playbook-tabs button,#playbook-cancel,#playbook-close{min-height:30px;padding:4px 9px;font:clamp(9px,2.9dvh,12px) var(--pixel)}
+.playbook-tabs button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:var(--bg)}
+.play-row{display:grid;grid-template-columns:repeat(var(--play-count,4),minmax(0,1fr));gap:5px}
+.play-row button{display:grid;align-content:space-between;justify-items:center;gap:3px;padding:4px;border:1px solid var(--line);min-width:0;color:var(--ink);font:clamp(9px,2.8dvh,12px)/1.15 var(--pixel);text-align:center}
+.play-row button canvas{display:block;width:100%;max-width:112px;max-height:clamp(32px,18dvh,64px);aspect-ratio:112/62;object-fit:contain;image-rendering:pixelated}
+.play-row button[aria-pressed=true]{background:var(--mint);color:var(--bg);border-color:var(--mint)}
+.playbook-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+.play-tip{margin:0;font:12px/1.25 system-ui;color:var(--ink)}
+@media(max-width:675px) and (orientation:landscape){.playbook-card{width:min(580px,calc(100% - 118px))}}
+@media(max-width:490px) and (orientation:portrait){.playbook-card{width:100%}.play-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.field-play-call{position:absolute;top:9px;left:max(10px,env(safe-area-inset-left));z-index:2;display:grid;gap:4px;max-width:40%;padding:4px 7px;border:1px solid #a8eee54d;border-left:2px solid #ffe176a6;border-radius:3px;background:#102832ad;color:#f5fcff;pointer-events:none;font:clamp(10px,3dvh,14px) var(--pixel)}
+.field-play-call small{color:#b8efd9;font-size:.74em;text-transform:uppercase}
+#match #call{font:14px/1.15 system-ui;color:#f2f6eb}
+#stick{border-radius:50%;z-index:2;opacity:.88}
+#stick #knob{border-radius:50%}
+#dodge{color:var(--mint)}
+#dodge:disabled{opacity:.48}
+#match .match-overlay{z-index:5}
+#match .match-overlay>div{max-width:400px}
+#match .match-overlay p{line-height:1.35}
+.training{text-align:center}
+.pick,.skills{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.skills{grid-template-columns:repeat(2,1fr)}
+.training .quiet{min-height:38px;padding:5px;font-size:12px;text-transform:uppercase}
+.training .quiet[aria-pressed=true]{background:var(--mint);color:var(--bg)}
+.training h2,.training p{margin:8px 0}
+.training p{font-size:15px}
+@media(orientation:landscape) and (max-height:560px){
+ #match .round-action{width:min(var(--rail),80px);height:clamp(40px,15vh,63px)}
+ #match .round-action.big{height:clamp(45px,17vh,70px)}
+ #match .action-bank{gap:6px}
+ #match .scoreboard{grid-template-columns:1fr 1fr 1fr 43px 38px}
+ #match .clock{font-size:14px}
+ #match #call{font-size:12px}
+ .training .quiet{min-height:clamp(28px,10vh,40px);font-size:11px}
+ .training h2,.training p{margin:4px 0}
+ .playbook-tabs button,#playbook-close,#playbook-cancel{min-height:26px}
+ .playbook-card{gap:4px;padding:5px}
+ .play-tip{font-size:11px}
+}
+@media(max-width:540px){.controls-copy{display:none}.controls{grid-template-columns:1fr auto}.training .quiet{font-size:10px}}
+
+.training .pick { grid-template-columns: repeat(5, minmax(0, 1fr)); }

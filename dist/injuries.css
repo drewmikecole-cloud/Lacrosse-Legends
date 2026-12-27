@@ -1,0 +1,65 @@
+
+#office .injury-report {
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+}
+.injury-report .lobby-card-header h2 { margin:0; }
+.injury-report .quiet { min-height:26px; padding:3px 6px; font-size:10px; }
+.injury-reserve {
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:4px 8px;
+ background:#183544;
+ border:1px solid var(--line);
+ padding:5px 7px;
+}
+.injury-reserve h3 {
+ display:flex;
+ justify-content:space-between;
+ width:100%;
+ margin:0;
+ color:var(--mint);
+ font:clamp(11px,2vw,14px)/1.15 var(--pixel);
+}
+#office .injury-report p { margin:2px 0; font-size:11px; }
+.injury-reserve > p:last-child { flex-basis:100%; }
+.injury-report-list { display:grid; gap:3px; margin:0; padding:0; list-style:none; }
+.injury-report-list li {
+ display:flex;
+ gap:4px 8px;
+ align-items:center;
+ justify-content:space-between;
+ padding:3px 6px;
+ background:var(--surface);
+ border-left:2px solid #dea680;
+ font-size:11px;
+}
+.injury-report-list li span { display:block; color:var(--muted); }
+#office .injury-profile-note { color:#ffc2a6; }
+.injury-news { color:#ffc2a6; }
+
+.injury-player-link { padding:1px 2px; border:0; background:transparent; color:var(--mint); font:700 11px system-ui; text-align:left; }
+.injury-player-link:hover { text-decoration:underline; }
+
+.career-medical-strip {
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:3px 8px;
+ padding:5px 8px;
+ background:#173c3a;
+ color:#d3f4e5;
+ border-inline-start:2px solid #81cda4;
+ font:clamp(9px,1.65vw,13px)/1.25 var(--pixel);
+}
+.career-medical-strip[data-out=true] {
+ background:#432b30;
+ color:#ffd3b8;
+ border-color:#e49b7c;
+}
+.career-medical-strip span { color:var(--ink); }
+.career-desk .gameday-matchup .matchup-actions { gap:5px; flex-wrap:wrap; }
+.career-desk .matchup-actions [data-career-tab=rehab] { font-size:clamp(9px,1.65vw,13px); }
+#front-office[data-page=career] .career-desk .lobby-pager .quiet { min-height:26px; }

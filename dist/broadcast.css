@@ -1,0 +1,132 @@
+body.is-playing #match .broadcast-score {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) 50px 36px auto;
+  width: min(540px,calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))));
+  background: #171b23;
+  border: 1px solid #424856;
+  border-radius: 4px;
+  box-shadow: 0 3px 8px #07101465;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  color: #fff;
+  font: 700 13px/1 system-ui,sans-serif;
+}
+#match .broadcast-score .scoreteam {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  align-self: stretch;
+  border-bottom: 4px solid var(--club-color,#576675);
+  border-right: 1px solid #ffffff35;
+  background: #222733;
+  background: linear-gradient(130deg,color-mix(in srgb,var(--club-score-base,#222733) 46%,#121622),#202332);
+  font: inherit;
+}
+#match .broadcast-score .scoreteam strong { font: 900 24px/1 system-ui; color: white; min-width: 2ch; }
+#match .broadcast-score .scoreteam b { font-size: 11px; }
+#match .broadcast-score .club-logo { width: 25px; height: 25px; }
+#match[data-ball-side="0"] .broadcast-score .home::after,
+#match[data-ball-side="1"] .broadcast-score .away::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  width: 19px;
+  height: 4px;
+  background: white;
+}
+#match .broadcast-score .clock,
+#match .broadcast-score .shotbox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  text-align: center;
+  gap: 3px;
+  font: 800 10px/1 system-ui;
+  font-variant-numeric: tabular-nums;
+}
+#match .broadcast-score .clock b { font-size: 17px; }
+#match .broadcast-score .clock span { font-size: 9px; color: #e5e9ef; }
+#match .broadcast-score .shotbox { background: #f1d24e; color: #171b23; }
+#match .broadcast-score #shot-clock { margin: 0; font-size: 16px; }
+#match .broadcast-score #shot-clock.urgent { color: #851f1b; }
+#match .broadcast-controls { display: flex; align-self: stretch; }
+#match .broadcast-controls button {
+  min-width: 35px;
+  min-height: 44px;
+  padding: 2px 4px;
+  border: 0;
+  border-left: 1px solid #ffffff26;
+  box-shadow: none;
+  background: #262d3b;
+}
+#match .broadcast-controls :is(#plays,#midfield-shift) {
+  pointer-events: auto;
+  min-width: 52px;
+  padding-inline: 5px;
+  white-space: nowrap;
+  font: clamp(8px,2.9dvh,11px) var(--pixel);
+}
+#match .broadcast-controls #midfield-shift { width: 63px; }
+#match .broadcast-controls :is(#plays,#midfield-shift)[aria-expanded="true"] { color:var(--mint); background:#354258; }
+#match .broadcast-controls #plays span { color:var(--mint); }
+@media (max-width: 350px) {
+  #match .broadcast-score .scoreteam { padding-inline: 2px; gap: 2px; }
+  #match .broadcast-score .scoreteam strong { font-size: 19px; }
+  #match .broadcast-score .club-logo { width: 19px; height: 19px; }
+}
+
+#match .live-player-stats {
+ grid-column: 1 / -1;
+ display:flex;
+ align-items:center;
+ gap:clamp(4px,1.3vw,10px);
+ min-width:0;
+ min-height:34px;
+ padding:3px 7px;
+ border-top:1px solid var(--live-card-accent,#54697a);
+ background:linear-gradient(110deg,#203344,#10202d 70%);
+ color:#f4f8fc;
+ font:clamp(8px,1.45vw,11px)/1.15 var(--pixel);
+}
+#match .live-player-stats[hidden],#match #career-grade[hidden] { display:none; }
+#match #career-grade { flex:none; display:grid; place-items:center; padding:2px; background:var(--live-card-accent,#637384); clip-path:polygon(20% 0,80% 0,100% 50%,80% 100%,20% 100%,0 50%); }
+#career-grade-letter { display:grid; place-items:center; min-width:29px; min-height:24px; background:#121e2a; color:#ffe19d; clip-path:inherit; }
+#career-grade:is([data-grade=A],[data-grade=B]) #career-grade-letter { color:#c4f5a8; }
+#career-grade:is([data-grade=D],[data-grade=F]) #career-grade-letter { color:#ffad9d; }
+.live-player-identity { flex:1; min-width:0; display:grid; gap:2px; }
+.live-player-subline { display:flex; gap:4px; color:#c1d1df; font-size:.83em; min-width:0; }
+:is(#live-player-name,#live-player-context,#career-grade-detail) { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+#live-player-context { flex:none; }
+#career-grade-detail { color:#d9e5ae; }
+#career-grade-detail:empty { display:none; }
+#live-player-numbers { flex:none; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(clamp(24px,5vw,40px),1fr); gap:1px; min-width:0; margin:0; }
+#live-player-numbers:empty { display:none; }
+#live-player-numbers div { display:flex; flex-direction:column-reverse; align-items:center; justify-content:center; gap:2px; padding:0 3px; border-inline-start:1px solid #ffffff28; }
+#live-player-numbers dt { color:#c1d1df; font-size:.77em; }
+#live-player-numbers abbr { text-decoration:none; }
+#live-player-numbers dd { margin:0; font-size:1.08em; font-variant-numeric:tabular-nums; }
+@media (max-width:590px) {
+ #live-player-numbers { grid-auto-columns:minmax(21px,1fr); }
+ #live-player-numbers div { padding-inline:2px; }
+ #career-grade-letter { min-width:24px; min-height:20px; }
+ #match .live-player-stats { min-height:29px; padding-inline:4px; }
+}
+
+#match .scoreteam-label { display:grid; justify-items:center; gap:2px; min-width:0; }
+#match .scoreteam-record {
+ color:#d7e1ed;
+ font-size:clamp(8px,1.4vw,10px);
+ font-weight:700;
+ line-height:1.15;
+ font-variant-numeric:tabular-nums;
+ white-space:nowrap;
+}
+
+.live-player-stats[data-carrier-side="0"] #live-player-name { color:#b7f5e0; }
+.live-player-stats[data-carrier-side="1"] #live-player-name { color:#ffe1a9; }

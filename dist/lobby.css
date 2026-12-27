@@ -1,0 +1,122 @@
+/* The lobby uses compact pages so navigation never scrolls off the phone. */
+.mast-meta { margin-left: auto; }
+#lobby-help { flex: 0 0 auto; padding-inline: 10px; font-size: 10px; }
+#lobby-help[aria-pressed=true], .schedule-mode button[aria-pressed=true] { background: var(--mint); color: #142923; }
+.lobby-card-header, .lobby-pager, .schedule-mode { display: flex; align-items: center; gap: 7px; }
+.lobby-card-header, .lobby-pager { justify-content: space-between; }
+.lobby-card-header h2 { margin: 0; }
+.schedule-mode .quiet, .lobby-pager .quiet { min-height: 34px; padding: 4px 8px; font-size: 10px; }
+.lobby-pager { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.lineup-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px; }
+.lineup-row { min-width: 0; }
+.lineup-row .badge { width: 33px; height: 29px; }
+.gameday-card { text-align: center; }
+.gameday-card .team-pick { max-width: 760px; margin: auto; }
+.gameday-card .progress { max-width: 500px; margin-inline: auto; }
+
+@media(max-width: 620px) and (orientation: portrait) {
+  .mast { gap: 7px; }
+  .mast-meta span { display: none; }
+  .mast-meta strong { font-size: 10px; }
+  #office .hero { min-height: 109px; margin-top: 8px; }
+  #office .hero-copy { padding: 9px 11px; }
+  #office .hero h1 { font-size: clamp(24px,7vw,34px); }
+  #office .hero-copy>p:last-child { margin: 6px 0 0; font-size: 13px; }
+  #office .tabs { margin-top: 8px; }
+  #office #desk { margin-top: 8px; }
+  #office .card { padding: 10px; }
+  #office .team-pick { gap: 5px; }
+  #office .team-pick button { min-height: 55px; font-size: 12px; padding: 3px; }
+  #office .team-pick .badge { height: 28px; width: 36px; font-size: 10px; }
+  #office .gameday-card .primary { margin-top: 10px; }
+  #office .rows th,#office .rows td { padding-block: 5px; }
+  #office[data-view="standings"] .grid { gap: 6px; }
+  #office[data-view="standings"] .card h2 { margin-bottom: 3px; }
+  #office[data-view="standings"] .rows td,
+  #office[data-view="standings"] .rows th { padding-block: 2px; }
+  #office[data-view="standings"] .rows .badge { height: 21px; }
+  #office .lineup-list { grid-template-columns: 1fr; }
+  #office .lineup-row { padding-block: 4px; }
+  #office .foot { margin: 10px 0 4px; font-size: 12px; }
+}
+@media(orientation: landscape) and (max-height: 560px) {
+  body:not(.is-playing) .shell {
+    padding: max(2px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+    width: min(100%,1100px);
+  }
+  body:not(.is-playing) .mast { min-height: 36px; padding: 2px 0; gap: 7px; }
+  body:not(.is-playing) .brand { font-size: 12px; }
+  body:not(.is-playing) .mark { width: 32px; height: 28px; font-size: 14px; }
+  #lobby-help { min-height: 30px; padding: 3px 7px; font-size: 9px; }
+  #office {
+    display: grid;
+    padding-top: 6px;
+    grid-template-columns: minmax(115px,25%) minmax(0,1fr);
+    grid-template-rows: 32px auto;
+    gap: 6px 8px;
+  }
+  #office .hero {
+    grid-area: 1 / 1 / 3 / 2;
+    min-height: 0;
+    margin: 0;
+    align-self: stretch;
+  }
+  #office .hero-copy { padding: 8px; min-width: 0; }
+  #office .hero h1 { font-size: clamp(13px,2.38vw,28px); overflow-wrap: anywhere; text-wrap: initial; }
+  #office .hero-copy>p:last-child { font-size: 12px; margin: 6px 0 0; }
+  #office .kicker { font-size: 9px; margin-bottom: 3px; }
+  #office .tabs { grid-area: 1 / 2; margin: 0; gap: 3px; }
+  #office .tabs button { min-height: 30px; font-size: 10px; }
+  #office #desk-frame { grid-area: 2 / 2; min-width: 0; }
+  #office #desk { margin: 0; }
+  #office .card { padding: 6px 8px; }
+  #office .card h2 { font-size: 17px; margin-bottom: 4px; }
+  #office .card p { margin: 3px 0; font-size: 12px; }
+  #office .gameday-card .team-pick { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+  #office .gameday-card .team-pick button { min-height: 42px; padding: 2px; gap: 1px; font-size: 11px; }
+  #office .team-pick .badge,#office .fixture .badge { height: 25px; width: 30px; font-size: 9px; }
+  #office .fixture { margin: 4px 0; gap: 4px; font-size: 12px; }
+  #office .fixture div { gap: 1px; }
+  #office .progress { margin: 5px auto 3px; height: 5px; }
+  #office .gameday-card .primary { margin-top: 5px; min-height: 31px; padding: 3px 10px; font-size: 11px; }
+  #office .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+  #office .rows th,#office .rows td { padding: 2px 3px; font-size: 12px; }
+  #office .rows .badge { height: 19px; width: 24px; margin-right: 4px; font-size: 8px; }
+  #office .lobby-pager { margin-top: 4px; font-size: 11px; }
+  #office .lobby-card-header h2 { margin: 0; }
+  #office .lobby-pager .quiet,#office .schedule-mode .quiet { min-height: 25px; font-size: 9px; padding: 3px 5px; }
+  #office .schedule-mode { gap: 4px; }
+  #office .lineup-list { gap: 0 8px; }
+  #office .lineup-row { padding: 3px 0; grid-template-columns: 24px 1fr auto; gap: 4px; font-size: 11px; }
+  #office .lineup-row small { font-size: 10px; }
+  #office .lineup-row .badge { width: 24px; height: 24px; font-size: 9px; }
+  #office .control-list { margin-top: 3px; gap: 3px; }
+  #office .control-list div { font-size: 12px; line-height: 1.2; padding-top: 4px; }
+  #office .foot { display: none; }
+}
+@media(orientation: landscape) and (max-height: 300px) {
+  #office .hero h1 { font-size: clamp(13px,2.38vw,23px); }
+  #office .rows td { padding-block: 1px; }
+  #office .rows .badge { height: 18px; }
+  #office .gameday-card .team-pick button { min-height: 39px; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #office[data-view="help"] .control-list {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 5px 9px;
+  }
+}
+
+@media (max-height: 640px) and (orientation: portrait) {
+  body:not(.is-playing) .shell { padding-bottom: max(6px,env(safe-area-inset-bottom)); }
+  body:not(.is-playing) .mast { min-height: 50px; padding: 5px 0; }
+  body:not(.is-playing) .mast-meta { display: none; }
+  #office .hero { min-height: 83px; }
+  #office .hero h1 { font-size: clamp(20px,6.7vw,29px); }
+  #office .hero-copy { padding: 7px 9px; }
+  #office .foot { display: none; }
+}
+@media (orientation: landscape) and (min-width: 650px) and (max-height: 330px) {
+  #office .gameday-card .team-pick { grid-template-columns: repeat(8,minmax(0,1fr)); }
+  #office .gameday-card .team-pick button { overflow-wrap: anywhere; }
+}

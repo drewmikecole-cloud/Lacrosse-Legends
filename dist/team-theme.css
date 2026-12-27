@@ -1,0 +1,144 @@
+[data-team-theme] {
+ --bg:color-mix(in srgb,#0c0e13 91%,var(--team-ui-tint));
+ --panel:color-mix(in srgb,#141720 86%,var(--team-ui-tint));
+ --surface:color-mix(in srgb,#1b1e27 78%,var(--team-ui-tint));
+ --line:color-mix(in srgb,#656977 59%,var(--team-ui-trim));
+ --ink:#fffaf5;
+ --muted:#d2d0d4;
+ --signal:color-mix(in srgb,var(--team-ui-accent) var(--team-ui-signal-weight),#fff);
+ --mint:color-mix(in srgb,var(--team-ui-accent) 30%,#fff);
+ --shade:color-mix(in srgb,#07090e 91%,var(--team-ui-tint));
+ --team-edge:color-mix(in srgb,var(--team-ui-trim) 75%,#a5a6b0);
+ --team-wash:color-mix(in srgb,var(--team-ui-tint) 22%,var(--panel));
+ background:var(--bg);
+ color:var(--ink);
+}
+.save-card[data-team-theme] {
+ background:linear-gradient(105deg,var(--team-wash),var(--panel) 78%);
+ border-color:var(--line);
+ border-inline-start-color:var(--team-edge);
+ box-shadow:inset 0 2px var(--surface);
+}
+[data-team-theme] .mast,
+[data-team-theme] :is(#office .hero,.career-player) { border-color:var(--team-edge); }
+[data-team-theme] .mast .mark {
+ color:var(--shade);
+ background:var(--signal);
+ box-shadow:inset 0 -4px color-mix(in srgb,var(--signal),var(--shade) 30%);
+}
+[data-team-theme] :is(#office .hero-art,.career-player .hero-art) {
+ background:repeating-linear-gradient(128deg,transparent 0 24px,#ffffff12 24px 25px),
+  radial-gradient(ellipse at 73% 40%,var(--team-ui-trim),var(--team-ui-base) 80%);
+}
+[data-team-theme] :is(#office .hero,.career-player)::after {
+ background:linear-gradient(90deg,var(--bg),transparent 90%),
+  linear-gradient(0deg,var(--bg),transparent 72%);
+}
+[data-team-theme] #office .clubhouse-record {
+ background:var(--shade);
+ color:var(--ink);
+ border-color:var(--line);
+}
+[data-team-theme] .card {
+ box-shadow:inset 0 2px var(--surface),0 4px var(--shade);
+}
+[data-team-theme] :is(.tabs button,.quiet) {
+ color:var(--ink);
+ background:var(--surface);
+ border-color:var(--line);
+ box-shadow:inset 0 -3px var(--shade);
+}
+[data-team-theme] :is(.tabs button,.quiet):is(:hover,:focus-visible):not(:disabled) {
+ border-color:var(--mint);
+}
+[data-team-theme] :is(.primary,.tabs button[aria-pressed=true],.league-hub .quiet[aria-pressed=true]) {
+ color:var(--shade);
+ background:var(--signal);
+ border-color:var(--mint);
+ box-shadow:inset 0 -3px color-mix(in srgb,var(--signal),var(--shade) 29%);
+}
+[data-team-theme] :is(.primary,.tabs button[aria-pressed=true]):hover:not(:disabled) {
+ background:var(--mint);
+}
+[data-team-theme] :is(.matchup-header,.matchup-actions,.gameday-preparation,.sub-score) { background:var(--surface); }
+[data-team-theme] .matchup-player { background:color-mix(in srgb,var(--bg) 92%,transparent); }
+[data-team-theme] .readiness-badge[data-ready=false] {
+ color:var(--mint);
+ background:var(--panel);
+ border-color:var(--line);
+}
+[data-team-theme] :is(#office,.career-desk) :is(.prep-card,.press-room,.season-recap,.award-ceremony,.championship-ceremony) {
+ background:radial-gradient(ellipse at top,var(--team-wash),var(--panel) 76%);
+ border-color:var(--line);
+}
+[data-team-theme] :is(.prep-grid > section,.press-room-grid > section,.press-bubble,.drill-choice,.training-tree section,.ceremony-history) {
+ background:var(--panel);
+ border-color:var(--line);
+}
+[data-team-theme] #office .drill-choice {
+ color:var(--ink);
+ background:var(--surface);
+ border-color:var(--line);
+}
+[data-team-theme] :is(.press-room .lobby-card-header,.press-portrait > div,.press-bubble) {
+ background:var(--bg);
+ border-color:var(--team-edge);
+}
+[data-team-theme] .press-backdrop {
+ background:repeating-conic-gradient(var(--surface) 0% 25%,var(--team-wash) 0% 50%) 50% / 40px 34px;
+}
+[data-team-theme] :is(.press-bubble strong,.drill-choice strong) { color:var(--mint); }
+[data-team-theme] .press-progress i[data-current=true] { background:var(--signal); }
+[data-team-theme] #office .gameday-bracket {
+ --bracket-line:var(--line);
+ background:radial-gradient(ellipse at top,var(--team-wash),var(--panel) 80%);
+}
+[data-team-theme] :is(.gameday-bracket .bracket-game,.bracket-game) { background:var(--bg); }
+[data-team-theme] #office .gameday-bracket .bracket-team.winner {
+ color:var(--signal);
+ background:var(--surface);
+}
+[data-team-theme] #match :is(.scoreboard,.match-overlay > div,#practice-score,.box-score) {
+ background:var(--panel);
+ border-color:var(--team-edge);
+}
+[data-team-theme] #match .match-overlay > div { color:var(--ink); }
+[data-team-theme] #match .match-overlay .kicker { color:var(--mint); }
+[data-team-theme] #match :is(.box-score header,.sub-tables h3) {
+ color:var(--mint);
+ background:var(--bg);
+}
+[data-team-theme] #match :is(.box-score header h2,.box-score header span,.sub-score small,#sub-note) { color:var(--mint); }
+[data-team-theme] #match :is(.sub-tables section,.sub-tables tbody tr) { background:var(--panel); border-color:var(--line); }
+[data-team-theme] #match :is(.sub-tables th,.sub-tables tbody tr:nth-child(even)) { color:var(--ink); background:var(--surface); }
+[data-team-theme] #match :is(.sub-tables td button:hover,.sub-tables tbody .sub-selected) { background:var(--team-wash); }
+[data-team-theme] #match :is(.ticker,.round-action,#stick,#pause) {
+ background:color-mix(in srgb,var(--team-wash) 62%,transparent);
+ border-color:color-mix(in srgb,var(--team-edge) 82%,transparent);
+}
+[data-team-theme] #match .round-action.big { border-color:var(--signal); }
+[data-team-theme] #match #knob { background:color-mix(in srgb,var(--mint) 54%,transparent); }
+
+/* Use the active club theme across the recap and its Hall of Fame screens. */
+[data-team-theme] :is(#office .pro-hall,.career-desk .career-history) {
+ background:radial-gradient(ellipse at top,var(--team-wash),var(--panel) 76%);
+ border-color:var(--line);
+}
+[data-team-theme] :is(.season-recap,.hall-card,.pro-hall,.career-history) :is(.lobby-card-header,.matchup-header) {
+ background:var(--surface);
+ border-bottom:1px solid var(--team-edge);
+}
+[data-team-theme] :is(.season-recap,.hall-card,.pro-hall,.career-history) h2 { color:var(--signal); }
+[data-team-theme] :is(.season-recap,.career-history) select {
+ color:var(--ink);
+ background:var(--surface);
+ border:1px solid var(--team-edge);
+}
+[data-team-theme] :is(.pro-hall,.career-history) .rows { color:var(--ink); }
+[data-team-theme] :is(.pro-hall,.career-history) .rows th { background:var(--surface); color:var(--mint); }
+[data-team-theme] :is(.pro-hall,.career-history) .rows tbody tr.mine { background:var(--team-wash); }
+[data-team-theme] :is(.pro-hall .legacy-tabs,.career-history-nav) .quiet[aria-pressed=true] {
+ color:var(--shade);
+ background:var(--signal);
+ border-color:var(--mint);
+}

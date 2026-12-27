@@ -1,0 +1,35 @@
+.college-rank {
+ display:inline-block;
+ padding:2px 4px;
+ font:700 9px/1.2 var(--pixel);
+ color:#ffe7a6;
+ background:#1c2231;
+ border:1px solid #edd08475;
+ white-space:nowrap;
+ vertical-align:middle;
+}
+#match .scoreteam b .college-rank {
+ display:block;
+ width:max-content;
+ margin:0 auto 2px;
+ padding:1px 3px;
+ font-size:8px;
+}
+.league-hub > nav:has([data-league-view="rankings"]) {grid-template-columns:repeat(4,minmax(0,1fr));}
+.career-hub-nav:has([data-career-league="rankings"]) {grid-template-columns:repeat(5,minmax(0,1fr));}
+.college-rankings .rankings-toolbar,
+.rankings-toolbar > div {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:4px;
+}
+.rankings-toolbar h3 {margin:0;font-size:clamp(10px,2vw,14px);}
+.rankings-toolbar .quiet {min-height:26px;padding:2px 5px;font-size:clamp(8px,1.45vw,11px);}
+.rankings-toolbar .quiet[aria-pressed="true"] {color:var(--shade);background:var(--mint);}
+.rankings-caption {font-size:clamp(8px,1.25vw,11px);margin:3px 0;}
+.rankings-caption a {color:var(--mint);}
+.college-rankings .rows {margin:0;}
+.college-rankings .rows td,.college-rankings .rows th {padding-block:2px;}
+.college-rankings .rows .club-logo {width:18px;height:18px;margin-inline-end:4px;vertical-align:middle;}
+.college-rankings .lobby-pager {margin-top:3px;}

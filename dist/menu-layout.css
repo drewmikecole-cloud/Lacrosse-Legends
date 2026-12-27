@@ -1,0 +1,512 @@
+/* Keep menu chrome independent from the amount of content in each view. */
+#app-viewport { --menu-control:34px; }
+body:not(.is-playing) #app-viewport .shell:not(:has(> #front-office:is([data-page=title],[data-page=home]):not([hidden]))) {
+ display:flex;
+ flex-direction:column;
+ height:100%;
+ min-height:0;
+}
+body:not(.is-playing) .shell > .mast { flex:none; }
+#front-office:not([data-page=title],[data-page=home]) {
+ flex:1 1 auto;
+ min-height:0;
+ overflow:auto;
+ overscroll-behavior:contain;
+ overflow-x:hidden;
+ scrollbar-width:thin;
+ scrollbar-gutter:stable;
+}
+#office {
+ flex:1 1 auto;
+ min-height:0;
+ display:flex;
+ flex-direction:column;
+}
+#office > :is(.hero,.tabs,.foot) { flex:none; }
+#office #desk-frame,.career-desk {
+ flex:1 1 auto;
+ min-height:0;
+ block-size:auto;
+ overflow:auto;
+ overflow-x:hidden;
+ overscroll-behavior:contain;
+ scrollbar-width:thin;
+ scrollbar-gutter:stable;
+}
+/* Keep short menu tabs on one screen. Paginate longer lists and check the shortest mobile layout before adding scroll. */
+#office[data-view=preparation] #desk-frame,.career-clubhouse[data-career-view=preparation] .career-desk {
+ overflow:hidden;
+ scrollbar-gutter:auto;
+}
+#office #desk,.career-panel {
+ inline-size:100%;
+ min-block-size:100%;
+}
+#office #desk { grid-template-columns:minmax(0,1fr); }
+#office #desk > :is(.card,.box-score,.grid,.league-hub) { min-block-size:100%; }
+#front-office[data-page=career]:has(.career-clubhouse) { overflow:hidden; }
+#front-office[data-page=career]:has(.career-clubhouse) #franchise-panel,.career-clubhouse { height:100%; min-height:0; }
+.career-clubhouse { display:flex; flex-direction:column; }
+.career-clubhouse > :is(.career-player,.career-tabs) { flex:none; }
+
+#app-viewport :is(
+ #office > .tabs button,.career-tabs button,.league-hub>nav button,.career-hub-nav button,
+ .career-stat-levels button,.roster-position-tabs button,.profile-switch button,
+ .lobby-pager > button,.schedule-mode > button,.league-pick > button,
+ .profile-header button,.profile-footer button,.lobby-card-header button,.matchup-actions button
+) {
+ box-sizing:border-box;
+ min-block-size:var(--menu-control);
+ block-size:var(--menu-control);
+ padding-block:2px;
+}
+:is(#office > .tabs,.career-tabs,.league-hub>nav,.profile-switch) button {
+ min-inline-size:0;
+ line-height:1.1;
+}
+#app-viewport :is(#office > .tabs,.career-tabs) button {
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ padding-inline:2px;
+ font-size:clamp(8px,1.28vw,12px);
+}
+
+#office #desk:has(> :is(.player-profile,.gameday-matchup)) {
+ block-size:100%;
+ grid-template-rows:minmax(0,1fr);
+}
+#office #desk > .player-profile {
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ grid-template-rows:auto auto minmax(0,1fr) auto;
+ gap:4px;
+ padding:6px 8px;
+}
+.player-profile .profile-overview {
+ display:grid;
+ gap:3px;
+ min-width:0;
+}
+.player-profile .profile-header h2 {
+ margin:0;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.player-profile .profile-header > div { min-width:0; }
+.player-profile .profile-header > div > span {
+ display:block;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+.player-profile .profile-details {
+ display:flex;
+ flex-wrap:wrap;
+ gap:3px 8px;
+ align-items:center;
+}
+#office .player-profile .profile-details .roster-note { margin:0; font-size:clamp(9px,2.8dvh,12px); }
+.player-profile .profile-details .team-cap { flex:1 0 100%; }
+.player-profile .profile-details .profile-morale { margin:0; }
+#office .player-profile .profile-switch {
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:4px;
+ margin:0;
+}
+.player-profile .profile-switch button {
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ padding-inline:3px;
+ font-size:clamp(8px,1.5vw,11px);
+}
+.player-profile .profile-body {
+ min-inline-size:0;
+ min-block-size:0;
+ background:var(--bg);
+ border:1px solid var(--line);
+ padding:4px;
+ overflow:auto;
+ overscroll-behavior:contain;
+ scrollbar-width:thin;
+ scrollbar-gutter:stable;
+}
+.player-profile :is(.profile-awards,.profile-stats) { table-layout:fixed; }
+.player-profile .profile-awards td:first-child { overflow-wrap:break-word; }
+.player-profile .profile-awards :is(th,td):not(:first-child) { width:22%; }
+.player-profile .profile-stat-groups { min-width:0; margin:0; }
+.player-profile .profile-stats { min-width:0; width:100%; }
+.player-profile .profile-stats :is(th,td) { overflow-wrap:anywhere; }
+.player-profile .profile-footer {
+ justify-content:end;
+ min-block-size:var(--menu-control);
+ gap:4px;
+}
+#office .player-profile .profile-footer p {
+ flex:1;
+ min-width:0;
+ overflow:hidden;
+ white-space:nowrap;
+ text-overflow:ellipsis;
+ margin:0;
+ font-size:clamp(9px,1.6vw,11px);
+}
+
+@media (orientation:landscape) and (max-height:560px) {
+ #app-viewport { --menu-control:28px; }
+ #office,.career-clubhouse {
+  display:grid;
+  grid-template-rows:var(--menu-control) minmax(0,1fr);
+ }
+ #office .hero,.career-clubhouse .career-player { flex:none; }
+ .career-clubhouse .career-tabs,.career-clubhouse .career-desk { min-block-size:0; }
+}
+@media (orientation:landscape) and (max-height:350px) {
+ #app-viewport { --menu-control:26px; }
+ #office #desk > .player-profile {
+  grid-template-columns:minmax(112px,29%) minmax(0,1fr);
+  grid-template-rows:var(--menu-control) minmax(0,1fr) var(--menu-control);
+  gap:4px;
+  padding:4px;
+ }
+ .player-profile .profile-overview {
+  grid-area:1/1/3/2;
+  align-content:start;
+  min-width:0;
+ }
+ .player-profile .profile-switch { grid-area:1/2; }
+ .player-profile .profile-body { grid-area:2/2; padding:2px; }
+ .player-profile .profile-footer { grid-area:3/1/4/3; }
+ .player-profile .profile-header { grid-template-columns:23px minmax(0,1fr); gap:3px; }
+ .player-profile .profile-header h2 { font-size:11px; }
+ .player-profile .profile-header .player-portrait { inline-size:23px; block-size:23px; }
+ .player-profile .profile-header > div > span { font-size:9px; }
+ .player-profile .profile-header button { grid-column:1/-1; }
+ .player-profile .profile-details { gap:2px; line-height:1.1; }
+ .player-profile .profile-details .team-cap { grid-template-columns:minmax(0,1fr); gap:2px; }
+ .player-profile .profile-details .team-cap span:has(>small) { justify-content:space-between; gap:2px; white-space:normal; }
+ #office .player-profile .profile-stats :is(th,td) { padding:1px 2px; font-size:9px; line-height:1.15; }
+ .player-profile .profile-stat-groups { gap:3px; }
+}
+
+/* Keep the Game Day header, content and controls in the same panel. */
+.career-panel:has(> .gameday-matchup) { block-size:100%; }
+:is(#office #desk,.career-desk) .gameday-matchup:has(> .matchup-content) {
+ display:flex;
+ flex-direction:column;
+ min-block-size:0;
+}
+.gameday-matchup > :is(.matchup-header,.matchup-actions) { flex:none; }
+.gameday-matchup > .matchup-content {
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ grid-auto-rows:auto;
+ align-content:start;
+ flex:1;
+ min-block-size:0;
+}
+.gameday-matchup:not(.gameday-playoffs) > .matchup-content {
+ grid-template-rows:minmax(min-content,1fr) auto auto;
+ align-content:stretch;
+}
+
+#office #desk:has(> .legacy-panel) { block-size:100%; grid-template-rows:minmax(0,1fr); }
+#office .legacy-panel {
+ display:flex;
+ flex-direction:column;
+ gap:4px;
+ min-block-size:0;
+ min-inline-size:0;
+}
+.legacy-content {
+ flex:1;
+ min-block-size:0;
+ overflow:auto;
+ overscroll-behavior:contain;
+ scrollbar-width:thin;
+}
+.legacy-content > p { margin:0 0 4px; }
+.legacy-tabs,.legacy-footer {
+ display:flex;
+ flex:none;
+ align-items:center;
+ gap:4px;
+}
+.legacy-tabs button { flex:1; }
+.legacy-tabs button[aria-pressed=true] { background:var(--mint); color:var(--bg); }
+.legacy-footer > :first-child { flex:1; min-width:0; }
+.legacy-footer .lobby-pager { flex:none; margin:0; }
+.legacy-footer > a { color:var(--mint); }
+#office .legacy-panel button { min-block-size:var(--menu-control); }
+#office .legacy-panel .legacy-table { table-layout:fixed; }
+.legacy-table :is(td,th) { overflow-wrap:anywhere; }
+.legacy-table :is(td,th):first-child { width:36%; }
+.retirement-panel .legacy-table :is(td,th):first-child { width:25%; }
+.retirement-panel .legacy-table :is(td,th):nth-child(2) { width:22%; }
+.retirement-panel .legacy-table :is(td,th):nth-child(3) { width:12%; }
+.retirement-panel .legacy-table :is(td,th):nth-child(4) { width:17%; }
+.legacy-table button { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#office .player-profile .profile-stats th:first-child { width:27%; }
+#office .player-profile .profile-stats th:not(:first-child) { font-size:clamp(8px,1.18vw,11px); }
+
+@media (max-width:780px) {
+ #office .player-profile .profile-stat-groups { grid-template-columns:minmax(0,1fr); }
+}
+@media (orientation:landscape) and (max-height:350px) {
+ #office .legacy-panel { gap:2px; }
+ #office .legacy-panel .legacy-table :is(td,th) { padding-block:2px; font-size:10px; }
+ #office .legacy-panel .legacy-table button { min-block-size:23px; }
+ #office .legacy-panel .legacy-footer { font-size:10px; }
+ #office .legacy-panel .legacy-footer .primary { font-size:9px; }
+ #office .player-profile .profile-stats th:not(:first-child) { font-size:8px; }
+}
+
+/* Game Day stays within the clubhouse frame, including the controls and previews. */
+#office #desk:has(> .gameday-summary) { block-size:100%; grid-template-rows:minmax(0,1fr); }
+#office #desk > :is(.gameday-matchup,.gameday-summary) {
+ align-items:stretch;
+ justify-content:normal;
+ min-block-size:0;
+ padding:0;
+}
+.gameday-summary { display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+.gameday-summary > .matchup-content {
+ display:grid;
+ grid-template-rows:minmax(0,1fr) auto;
+ flex:1;
+ min-block-size:0;
+}
+.gameday-result {
+ display:grid;
+ grid-template-columns:auto minmax(0,max-content);
+ justify-content:center;
+ align-items:center;
+ gap:clamp(5px,1.7vw,18px);
+ min-height:0;
+ padding:4px 8px;
+}
+.gameday-result .club-logo {
+ width:clamp(28px,13dvh,92px);
+ height:clamp(28px,13dvh,92px);
+ filter:drop-shadow(3px 4px 0 #0c1422bf);
+}
+.gameday-result-copy { min-width:0; }
+.gameday-result h3 { margin:0; font:clamp(12px,3.6dvh,26px)/1.12 var(--pixel); }
+#office .gameday-result p { margin:3px 0 0; font-size:clamp(8px,1.5vw,13px); line-height:1.2; }
+.gameday-matchup .matchup-content,.gameday-summary .matchup-content { min-inline-size:0; }
+.gameday-matchup .matchup-header .matchup-label { margin-inline-start:auto; text-align:right; }
+.gameday-matchup .gameday-bracket-link { flex:none; white-space:nowrap; }
+#office .gameday-playoffs .matchup-content {
+ grid-template-rows:auto minmax(0,1fr) auto auto;
+ align-content:stretch;
+}
+:is(#office #desk,.career-desk) .gameday-matchup:not(.gameday-playoffs) .matchup-content {
+ grid-template-rows:minmax(0,1fr) auto auto;
+}
+.gameday-matchup .gameday-news,.gameday-summary .gameday-news { align-self:end; }
+.gameday-matchup .matchup-team .matchup-identity { min-block-size:0; min-inline-size:0; }
+
+@media (max-height:640px) {
+ #office .gameday-playoffs .gameday-bracket { display:none; }
+ #office .gameday-playoffs .matchup-content { grid-template-rows:minmax(0,1fr) auto auto; }
+}
+@media (max-height:760px) {
+ :is(#office,.career-desk) :is(.gameday-matchup,.gameday-summary) .matchup-header { gap:4px; padding:2px 5px; }
+ :is(#office,.career-desk) :is(.gameday-matchup,.gameday-summary) .matchup-header h2 { white-space:nowrap; }
+ :is(#office,.career-desk) :is(.gameday-matchup,.gameday-summary) .matchup-header button,
+ :is(#office,.career-desk) .gameday-matchup .gameday-preparation button {
+  min-height:var(--menu-control);
+  padding:1px 4px;
+  font-size:clamp(8px,1.55vw,11px);
+ }
+ :is(#office,.career-desk) :is(.gameday-matchup,.gameday-summary) .matchup-actions { gap:3px; padding:3px 5px; }
+ :is(#office,.career-desk) :is(.gameday-matchup,.gameday-summary) .matchup-actions button { padding-inline:4px; font-size:clamp(8px,1.45vw,11px); }
+ :is(#office #desk,.career-desk) .gameday-matchup .matchup-board .matchup-team { padding:2px 4px; border-top-width:2px; }
+ :is(#office #desk,.career-desk) .gameday-matchup .matchup-identity .club-logo {
+  width:clamp(26px,12dvh,51px);
+  height:clamp(26px,12dvh,51px);
+ }
+ :is(#office,.career-desk) .gameday-matchup .matchup-board .matchup-vs { top:50%; width:clamp(18px,3.25vw,31px); border-width:1px; }
+ .gameday-matchup .matchup-identity .matchup-copy { gap:2px; }
+ .gameday-matchup .matchup-identity strong { font-size:clamp(9px,1.6vw,15px); }
+ .gameday-matchup .matchup-identity small { font-size:clamp(8px,1.4vw,12px); }
+ .gameday-matchup .matchup-player { min-height:23px; padding:0 3px; gap:3px; }
+ :is(#office #desk,.career-desk) .gameday-matchup .matchup-player img { width:clamp(19px,7dvh,30px); }
+ .gameday-matchup .matchup-player-info,.gameday-matchup .matchup-rating { display:flex; align-items:center; gap:3px; }
+ .gameday-matchup .matchup-rating { font-size:10px; }
+ .gameday-matchup .matchup-player-info strong { font-size:clamp(9px,1.4vw,13px); }
+ .gameday-matchup .matchup-player-info small { display:none; }
+ .gameday-matchup .gameday-preparation,.gameday-matchup .career-medical-strip { gap:4px; padding:1px 5px; }
+ .gameday-matchup .gameday-news,.gameday-summary .gameday-news { gap:3px; padding:2px 4px; }
+ .gameday-matchup .gameday-news .game-story-preview { min-height:32px; }
+ .gameday-matchup .gameday-news .game-story-preview>span { gap:2px; padding-block:2px; }
+}
+@media (max-height:350px) and (orientation:landscape) {
+ .gameday-matchup .matchup-style-slot { display:none; }
+ .gameday-matchup .matchup-identity .college-rank { padding:0 2px; font-size:7px; }
+ .gameday-matchup .gameday-rankings>button { min-height:15px; }
+ .gameday-matchup .career-depth { font-size:9px; }
+}
+@media (max-width:465px) and (orientation:portrait) {
+ .gameday-matchup .matchup-header { flex-wrap:wrap; }
+ .gameday-matchup .matchup-header .matchup-label { margin-inline-start:0; }
+ .gameday-matchup :is(.matchup-style-slot,.matchup-player-info small) { display:none; }
+}
+
+#office #desk:has(> .franchise-roster-sheet) { block-size:100%; grid-template-rows:minmax(0,1fr); }
+#office #desk > .franchise-roster-sheet { min-block-size:0; }
+.franchise-roster-sheet .sub-tables { align-items:start; }
+.franchise-roster-sheet .roster-table-header { padding:1px 3px; gap:2px; }
+.franchise-roster-sheet .roster-table-header h3 { padding:2px; }
+.franchise-roster-sheet .roster-table-header nav { display:flex; align-items:center; gap:3px; }
+#office .franchise-roster-sheet .roster-table-header nav span { font-size:9px; white-space:nowrap; }
+.franchise-roster-sheet .roster-table-header .quiet { min-width:24px; min-height:24px; padding:0 3px; font:700 16px/1 system-ui; }
+.franchise-roster-sheet .roster-player-summary .box-player-name { flex:1; }
+.franchise-roster-sheet .sub-actions { gap:3px; }
+@media (max-height:420px) and (orientation:landscape) {
+ #office .franchise-roster-sheet { gap:1px; padding:3px; }
+ #office .franchise-roster-sheet > header { min-height:17px; padding:1px 3px; }
+ #office .franchise-roster-sheet > header :is(h2,span) { font-size:clamp(9px,3dvh,13px); }
+ #office .franchise-roster-sheet .roster-position-tabs { margin:0; gap:2px; }
+ #office .franchise-roster-sheet .roster-position-tabs button { padding:1px; font-size:clamp(7px,1.24vw,10px); }
+ #office .franchise-roster-sheet .sub-tables { margin:1px 0; gap:3px; }
+ #office .franchise-roster-sheet .sub-tables th:first-child { width:59%; }
+ #office .franchise-roster-sheet .sub-tables td:first-child { width:59%; }
+ #office .franchise-roster-sheet .sub-tables :is(th,td):nth-child(2) { width:3.5ch; }
+ #office .franchise-roster-sheet .sub-tables :is(td,th) { padding-block:0; }
+ #office .franchise-roster-sheet .sub-tables td button { min-height:15px; padding-block:0; }
+ #office .franchise-roster-sheet .sub-actions button { min-height:24px; padding:2px 3px; font-size:clamp(7px,1.4vw,10px); }
+ #office .franchise-roster-sheet .roster-table-header .quiet { min-height:22px; }
+ .franchise-roster-sheet .roster-morale { font-size:7px; }
+}
+@media (max-width:460px) and (orientation:portrait) {
+ #office .franchise-roster-sheet .sub-tables { gap:3px; }
+ #office .franchise-roster-sheet .sub-tables td button { min-height:19px; padding-block:1px; }
+ #office .franchise-roster-sheet .sub-actions button { min-height:26px; padding:2px 4px; font-size:9px; }
+}
+@media (max-height:410px) and (orientation:landscape) {
+ #office .lineup-editor .lineup-slots { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ #office .lineup-editor .lineup-slots label { gap:1px; grid-template-columns:minmax(0,1fr); }
+ #office .lineup-editor .lineup-slots select { min-height:22px; }
+ #office .lineup-editor .sub-actions button { min-height:26px; }
+}
+
+:is(#office #desk,.career-desk) .gameday-matchup .matchup-board { grid-template-rows:minmax(0,1fr); }
+:is(#office #desk,.career-desk) .gameday-matchup .matchup-team { min-block-size:0; }
+@media (max-height:350px) and (orientation:landscape) {
+ #office #desk .gameday-matchup .matchup-team { grid-template-rows:minmax(0,1fr) auto; }
+ :is(#office #desk,.career-desk) .gameday-matchup .matchup-identity .club-logo { width:23px; height:23px; }
+ #office #desk .gameday-matchup .matchup-identity { padding-block:0; }
+ .gameday-matchup .matchup-meta { gap:2px 4px; }
+ .gameday-matchup .matchup-meta small + small { padding-inline-start:4px; }
+ #office #desk .gameday-matchup .matchup-player { min-height:20px; }
+ #office #desk .gameday-matchup .matchup-player img { width:17px; }
+ #office .gameday-matchup .matchup-actions button { min-height:var(--menu-control); margin:0; }
+}
+
+@media (max-height:350px) and (orientation:landscape) {
+ #office .lineup-editor .lineup-slots { grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px 4px; }
+ #office .lineup-editor .lineup-slots select { font-size:10px; }
+}
+
+@media (min-height:561px) and (max-height:760px) and (orientation:landscape) {
+ #office .hero,.career-clubhouse .career-player {
+  block-size:clamp(124px,20dvh,145px);
+  min-block-size:clamp(124px,20dvh,145px);
+ }
+ #office .hero-copy,.career-clubhouse .career-player .hero-copy { padding:9px 14px; }
+ #office .hero h1,.career-clubhouse .career-player-name { font-size:clamp(21px,3.4vw,33px); }
+}
+
+@media (max-width:460px) and (max-height:740px) and (orientation:portrait) {
+ #office .franchise-roster-sheet .team-cap span:has(>small) { display:flex; gap:3px; }
+ #office .franchise-roster-sheet .roster-position-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px; }
+ #office .franchise-roster-sheet .roster-position-tabs button { min-height:24px; height:24px; font-size:9px; }
+ #office .franchise-roster-sheet .sub-tables td button { min-height:17px; padding:1px 2px; }
+}
+#office .gameday-summary .offseason-actions {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,clamp(126px,22vw,225px));
+ gap:4px 8px;
+ align-items:end;
+}
+.offseason-utilities { display:flex; flex-wrap:wrap; align-items:center; gap:3px; }
+#app-viewport #office .offseason-actions .offseason-utilities button {
+ min-block-size:clamp(21px,6dvh,32px);
+ block-size:auto;
+ padding:2px 4px;
+ line-height:1.12;
+}
+#app-viewport #office .offseason-actions .offseason-next {
+ display:grid;
+ align-content:center;
+ justify-items:start;
+ gap:2px;
+ min-block-size:max(var(--menu-control),2.7em);
+ block-size:auto;
+ margin:0;
+ padding:3px clamp(4px,1vw,9px) 5px;
+ border-width:2px;
+ font-size:clamp(8px,1.45vw,14px);
+ line-height:1.08;
+}
+@media (max-height:350px) {
+ .gameday-result { padding-block:2px; }
+ .gameday-result .club-logo { width:27px; height:27px; }
+ #office .gameday-result p { margin-top:2px; }
+ #office .gameday-summary .offseason-actions { column-gap:4px; }
+ #office .gameday-summary .gameday-rankings > button { min-height:15px; }
+ #office .gameday-summary .game-story-preview strong { -webkit-line-clamp:1; }
+}
+.offseason-next small {
+ font-size:.78em;
+ letter-spacing:.08em;
+ text-transform:uppercase;
+}
+.offseason-next span { display:flex; align-items:center; justify-content:space-between; gap:9px; width:100%; }
+.offseason-next b { font-size:1.25em; line-height:1; }
+.offseason-next:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+
+.retirement-panel .legacy-table :is(td,th):nth-child(3),
+.retirement-panel .legacy-table :is(td,th):nth-child(4) { text-align:center; }
+.retirement-odds {
+ display:inline-block;
+ min-width:3ch;
+ padding:2px 4px;
+ border:1px solid currentColor;
+ background:#151a22;
+ font-variant-numeric:tabular-nums;
+ white-space:nowrap;
+}
+.retirement-odds[data-odds=high] { color:#9ce5b5; }
+.retirement-odds[data-odds=medium] { color:#ffd389; }
+.retirement-odds[data-odds=low] { color:#ff9a9a; }
+.offseason-playoff-format {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:3px 5px;
+ margin-top:4px;
+ color:var(--muted);
+ font-size:clamp(8px,1.55vw,12px);
+}
+#office .offseason-playoff-format .quiet {
+ min-inline-size:clamp(64px,11vw,110px);
+ min-block-size:24px;
+ padding:2px 4px;
+ font-size:inherit;
+ white-space:nowrap;
+}
+#office .offseason-playoff-format [aria-pressed=true] {
+ color:var(--shade,var(--bg));
+ background:var(--signal);
+ border-color:var(--mint);
+}
+.schedule-own-record { margin:2px 0 4px; color:var(--muted); font-size:clamp(8px,1.55vw,12px); }
+.schedule-own-record b,.schedule-record { color:var(--mint); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.schedule-records :is(th,td):nth-child(3),.career-hub-table:has(.schedule-record) :is(th,td):nth-child(3) { text-align:center; }
+.bracket-club .schedule-record { color:var(--mint); font-size:clamp(7px,1.2vw,10px); }

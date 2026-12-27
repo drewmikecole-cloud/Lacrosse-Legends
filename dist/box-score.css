@@ -1,0 +1,155 @@
+.box-score {
+ --sheet:#10283f;
+ --sheet-line:#426a87;
+ color:#edf7ff;
+ background:var(--sheet);
+ border:2px solid var(--sheet-line);
+ padding:5px;
+}
+#match .box-score { width:min(880px,100%); }
+.box-score header { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:3px 6px; background:#091c30; }
+.box-score header h2,.box-score header span { margin:0; color:#d5f1ff; font:clamp(10px,4dvh,17px) var(--pixel); }
+.sub-score { display:flex; justify-content:center; align-items:center; gap:clamp(7px,2vw,20px); min-height:29px; padding:2px; color:white; background:#234866; }
+.sub-score>span { display:flex; align-items:center; gap:3px; font-size:11px; font-weight:700; }
+.sub-score b { font:19px var(--pixel); }
+.sub-score small { color:#b9e3ff; font-size:11px; white-space:nowrap; }
+.sub-score .club-logo { width:22px;height:22px; }
+.sub-tables { display:grid; grid-template-columns:1.08fr 1fr; gap:5px; margin:4px 0; min-width:0; }
+.sub-tables section { min-width:0; background:#132e47; border:1px solid #365a74; }
+.sub-tables h3 { margin:0; padding:3px 5px; font:clamp(8px,3dvh,12px) var(--pixel); color:#b9e3ff; background:#0c2137; }
+.sub-tables table { width:100%; table-layout:fixed; border-collapse:collapse; font:11px/1.1 system-ui; font-variant-numeric:tabular-nums; }
+.sub-tables th,.sub-tables td { padding:1px 2px; text-align:center; }
+.sub-tables th:first-child,.sub-tables td:first-child { width:50%; text-align:left; }
+.sub-tables th { color:#a8cff0; background:#193b56; }
+.sub-tables tbody tr { background:#1d405d; border-top:1px solid #335a77; }
+.sub-tables tbody tr:nth-child(even) { background:#173652; }
+.sub-tables tbody .sub-selected { background:#286282; }
+.sub-tables td button {
+ width:100%; min-height:19px; display:block; border:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+ padding:1px 3px; background:none; text-align:left; color:inherit; font:inherit; font-weight:700;
+}
+.sub-tables td button:hover,.sub-tables td button:focus-visible { background:#337299; }
+.box-score #sub-note { padding:0 5px; margin:4px 0; font-size:11px; color:#c5e9ff; }
+.box-score .sub-actions button { min-height:32px; padding:3px 6px; font-size:10px; }
+.sub-pages { display:flex; justify-content:space-between; align-items:center; gap:3px; padding:3px; font-size:10px; }
+.sub-pages button { min-height:23px; padding:3px; font-size:9px; }
+.lobby-box-score .sub-actions { margin-top:3px; }
+@media(max-height:360px) and (orientation:landscape) {
+ .box-score .sub-tables td button { min-height:14px; padding-block:0; }
+ .box-score .sub-tables th,.box-score .sub-tables td { padding-block:0; }
+ .box-score .sub-tables table { font-size:10px; }
+ .box-score .sub-score { min-height:25px; }
+ .box-score .sub-actions button { min-height:29px; }
+}
+@media(max-width:460px) and (orientation:portrait) {
+ .box-score .sub-tables table { font-size:10px; }
+ .box-score .sub-tables th:first-child,.box-score .sub-tables td:first-child { width:48%; }
+}
+
+.lobby-box-score .sub-tables :is(th,td):first-child { width:64%; }
+.lobby-box-score .sub-tables :is(th,td):nth-child(2) { width:4.8ch; }
+.lobby-box-score .sub-tables .roster-player-summary { display:flex; align-items:center; gap:4px; }
+.box-player-name { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.roster-rating {
+ flex:none; padding:1px 3px; min-width:2.5ch; text-align:center; border-radius:2px;
+ background:#44242c; color:#ffb9ba; font:700 9px/1.2 var(--pixel);
+}
+.roster-rating[data-grade=elite] { background:#392454; color:#e7caff; }
+.roster-rating[data-grade=strong] { background:#173e34; color:#adf7ce; }
+.roster-rating[data-grade=solid] { background:#462f16; color:#ffe3a0; }
+.roster-morale { flex:none; color:var(--muted); font:400 8px/1.15 var(--pixel); }
+@media(max-width:460px) and (orientation:portrait) {
+ .lobby-box-score .sub-tables { grid-template-columns:1fr; }
+ .lobby-box-score .sub-tables :is(th,td):first-child { width:60%; }
+}
+
+.free-agents-sheet header select {
+ color:#e6f5ff; background:#183955; border:1px solid #608bab; min-height:26px;
+ padding:2px 5px; font:12px system-ui; max-width:55%;
+}
+.free-agents-sheet .sub-tables { display:block; }
+.free-agents-sheet .sub-tables th:first-child,.free-agents-sheet .sub-tables td:first-child { width:46%; }
+.free-agents-sheet .sub-tables td .free-agent-name {
+ display:flex; align-items:center; gap:4px; min-height:22px; overflow:hidden;
+}
+.free-agent-name img { width:19px; height:19px; flex:none; image-rendering:pixelated; }
+.free-agents-sheet .sub-tables td .agent-sign {
+ width:auto; margin:auto; text-align:center; padding:1px 7px; border:1px solid #528d9f; color:#c4ffdb;
+}
+.agent-footer { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.agent-footer .roster-note { margin:0; font-size:11px; }
+.agent-footer .sub-pages { flex-shrink:0; }
+@media (max-height:350px) and (orientation:landscape) {
+ .free-agents-sheet .sub-tables td .free-agent-name { min-height:16px; }
+ .free-agent-name img { width:15px; height:15px; }
+ .free-agents-sheet header select { min-height:23px; font-size:11px; }
+}
+
+
+#match :is(.sub-overlay,.match-broadcast[data-segment=halftime]) {
+ padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right))
+  max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+}
+#match :is(.substitution-sheet,.halftime-sheet) {
+ --sheet:var(--panel); --sheet-line:var(--line);
+ --sub-control:clamp(27px,8.8dvh,40px);
+ --sub-gap:clamp(3px,1.4dvh,8px);
+ width:min(760px,100%); height:min(460px,100%); overflow:hidden;
+ color:var(--ink); padding:var(--sub-gap);
+ display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; gap:var(--sub-gap);
+}
+#match :is(.substitution-sheet,.halftime-sheet) header,#match .substitution-sheet h3 { background:var(--bg); color:var(--mint); }
+#match .substitution-sheet header { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; min-width:0; }
+#match :is(.substitution-sheet,.halftime-sheet) header h2 { color:var(--mint); font:clamp(11px,4.3dvh,18px)/1.15 var(--pixel); }
+#match .substitution-sheet .sub-score {
+ background:var(--surface); color:var(--ink); min-height:0;
+ gap:clamp(4px,1.5vw,14px); padding:3px 4px; white-space:nowrap;
+}
+#match .substitution-sheet .sub-score :is(span,small) { color:var(--ink); font:700 clamp(8px,3.3dvh,12px)/1 var(--pixel); }
+#match .substitution-sheet .sub-score small { color:var(--muted); }
+#match .substitution-sheet .sub-score b { font-size:clamp(12px,5.5dvh,21px); }
+#match .substitution-sheet .sub-score .club-logo { width:clamp(14px,6.9dvh,24px); height:clamp(14px,6.9dvh,24px); }
+.sub-positions { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; }
+.sub-positions button { min-width:0; min-height:var(--sub-control); padding:2px; font-size:clamp(8px,2.9dvh,11px); }
+.sub-positions [aria-pressed=true] { background:var(--mint); color:var(--bg); }
+#match .substitution-sheet .sub-tables { grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; align-items:stretch; }
+#match .substitution-sheet .sub-tables section { background:var(--panel); border-color:var(--line); }
+#match .substitution-sheet .sub-panel-heading { display:flex; justify-content:space-between; align-items:center; gap:3px; min-height:max(28px,calc(var(--sub-control) + 4px)); background:var(--bg); }
+#match .substitution-sheet h3 { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+#match .substitution-sheet th { background:var(--surface); color:var(--muted); }
+#match .substitution-sheet tbody tr { background:var(--panel); border-color:var(--line); }
+#match .substitution-sheet tbody tr:nth-child(even) { background:var(--surface); }
+#match .substitution-sheet tbody .sub-selected { outline:1px solid var(--mint); outline-offset:-1px; }
+#match .substitution-sheet .sub-tables :is(th,td):first-child { width:47%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#match .substitution-sheet .sub-tables :is(th,td):last-child { width:25%; }
+#match .substitution-sheet .sub-tables td button { min-height:var(--sub-control); }
+#match .substitution-sheet .sub-tables td { height:var(--sub-control); }
+#match .substitution-sheet .sub-tables .sub-in { border:1px solid var(--line); text-align:center; color:var(--mint); }
+.sub-bench-target { margin:1px 4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); font-size:clamp(9px,3dvh,11px); }
+.sub-bench-target:empty { display:none; }
+#match .substitution-sheet .sub-bench-target { display:block; min-height:1lh; }
+#match .substitution-sheet .sub-pages { flex:none; white-space:nowrap; padding:2px; }
+#match .substitution-sheet .sub-pages button { min-height:var(--sub-control); min-width:27px; padding:2px 4px; }
+#match .substitution-sheet .sub-actions { gap:var(--sub-gap); }
+#match .substitution-sheet .sub-actions button { min-height:var(--sub-control); padding:3px 6px; font-size:clamp(8px,3dvh,11px); }
+#match .substitution-sheet #sub-note { flex:1 0 100%; min-height:2lh; margin:0; padding:0; color:var(--muted); font-size:clamp(9px,3dvh,12px); }
+#match .is-injury-stop #sub-note { color:#ffd1a9; }
+#match .is-injury-stop .substitution-sheet { grid-template-rows:auto minmax(0,1fr) auto; }
+#match .is-injury-stop .sub-tables { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); }
+@media (orientation:portrait) and (max-width:460px) and (min-height:465px) {
+ #match .substitution-sheet .sub-tables { grid-template-columns:1fr; }
+}
+@media (max-height:295px) {
+ #match :is(.substitution-sheet,.halftime-sheet) { --sub-control:24px; --sub-gap:3px; }
+ #match .substitution-sheet .sub-panel-heading { min-height:calc(var(--sub-control) + 4px); }
+ #match .substitution-sheet .sub-tables td button { padding-block:0; }
+}
+@media (max-height:242px) and (orientation:landscape) {
+ #match :is(.sub-overlay,.match-broadcast[data-segment=halftime]) { padding-top:max(3px,env(safe-area-inset-top)); padding-bottom:max(3px,env(safe-area-inset-bottom)); }
+ #match :is(.substitution-sheet,.halftime-sheet) { --sub-control:22px; }
+ #match .substitution-sheet header { padding-block:1px; }
+ #match .substitution-sheet .sub-panel-heading { min-height:calc(var(--sub-control) + 4px); }
+ #match .substitution-sheet .sub-actions { align-items:center; flex-wrap:nowrap; }
+ #match .substitution-sheet #sub-note { flex:1 1 110px; min-width:0; line-height:1.05; }
+ #match .substitution-sheet .sub-actions button { flex:none; white-space:nowrap; padding-inline:4px; }
+}

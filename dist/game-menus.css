@@ -1,0 +1,103 @@
+/* Keep the original size hierarchy and use one typeface throughout. */
+body, body :where(*) { font-family: var(--pixel) !important; }
+
+.game-dialog {
+ width: min(430px, calc(100vw - 22px));
+ max-height: calc(100dvh - 18px);
+ margin: auto; padding: 7px;
+ color: var(--ink); background: var(--panel);
+ border: 2px solid var(--line);
+ box-shadow: 0 5px var(--shade);
+ overflow: auto;
+}
+.game-dialog::backdrop { background: #081216d9; }
+.game-dialog header {
+ display: flex; align-items: center; justify-content: space-between; gap: 8px;
+ padding: 5px; background: var(--bg); color: var(--mint);
+}
+.game-dialog h2 { margin: 0; font-size: 15px; }
+.game-dialog p { color: var(--muted); font-size: 12px; margin: 8px 3px; }
+.game-dialog .quiet,.game-dialog .primary { min-height: 35px; font-size: 11px; padding: 4px 8px; }
+.game-menu-actions { display: flex; justify-content: end; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.game-menu-choices {
+ display: grid; gap: 3px; padding: 4px 2px;
+ max-height: min(49dvh, 410px); overflow-y: auto; overscroll-behavior: contain;
+}
+.game-menu-choices button { text-align: left; }
+.game-menu-choices button[aria-pressed=true],
+.game-menu-palette button[aria-pressed=true] { border-color: var(--mint); color: var(--mint); }
+.game-menu-palette { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 4px; margin: 6px 0; }
+.game-menu-palette button {
+ background: var(--swatch); color: transparent; font-size: 0; min-height: clamp(19px,6dvh,33px);
+ border: 2px solid var(--line);
+}
+.game-menu-palette button[aria-pressed=true] { outline: 1px solid var(--mint); outline-offset: 1px; }
+.game-menu-color-form { display: flex; align-items: end; gap: 5px; }
+.game-menu-color-form label { flex: 1; display: grid; gap: 3px; font-size: 10px; }
+.game-menu-color-form input {
+ width: 100%; min-height: 35px; padding: 3px 5px; font-size: 16px;
+ color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+}
+.game-menu-error { color: var(--signal) !important; }
+.game-menu-error:empty { display: none; }
+.game-picker {
+ display: flex; align-items: center; justify-content: space-between; gap: 4px;
+ min-width: 0; min-height: 30px; padding: 3px 5px; text-align: left;
+ background: var(--surface); border: 1px solid var(--line); font-size: 10px;
+ overflow-wrap: anywhere;
+}
+.game-picker::after { content: ''; border: 4px solid transparent; border-top-color: var(--mint); transform: translateY(2px); flex: none; }
+.game-color-picker::before { content: ''; background: var(--swatch); width: 15px; height: 15px; border: 1px solid var(--line); flex: none; }
+.jersey-colors .game-color-picker { font-size: 8px; }
+.jersey-colors .game-color-picker::after { display: none; }
+.trade-sheet header .game-picker { max-width: 65%; }
+.contract-filters,.contract-term { min-width: 0; }
+.lineup-slots .game-picker { width: 100%; min-height: 26px; }
+.match-settings input[type=range] { appearance: none; -webkit-appearance: none; background: transparent; }
+.match-settings input[type=range]::-webkit-slider-runnable-track { background: var(--surface); border: 1px solid var(--line); height: 9px; }
+.match-settings input[type=range]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; background: var(--mint); border: 2px solid var(--bg); width: 19px; height: 19px; margin-top: -6px; }
+.match-settings input[type=range]::-moz-range-track { background: var(--surface); border: 1px solid var(--line); height: 9px; }
+.match-settings input[type=range]::-moz-range-thumb { background: var(--mint); border: 2px solid var(--bg); border-radius: 0; width: 15px; height: 15px; }
+#career-create-error { grid-column: 1 / -1; }
+
+#pregame-jerseys { width:min(600px, calc(100vw - 18px)); }
+#pregame-jersey-teams { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; padding:6px 0; }
+#pregame-jersey-teams section {
+ display:grid; grid-template-rows:auto minmax(2.2em,auto) auto auto; justify-items:center; gap:4px;
+ background:var(--bg); border:1px solid var(--line); padding:5px; text-align:center;
+}
+.pregame-venue { color:var(--muted); font-size:10px; }
+#pregame-jersey-teams h3 { font-size:12px; margin:0; }
+#pregame-jersey-teams .pregame-jersey-preview { width:clamp(100px,34dvh,190px); max-width:100%; image-rendering:pixelated; }
+.pregame-kits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; width:100%; }
+#pregame-jerseys .pregame-kits .kit-choice { min-width:0; min-height:28px; padding:3px 2px 5px; font-size:clamp(8px,1.65vw,11px); line-height:1.15; }
+.kit-choice { position:relative; }
+.kit-choice::after {
+ content:""; position:absolute; height:2px; bottom:1px; inset-inline:4px; background:var(--kit-swatch);
+ pointer-events:none;
+}
+.pregame-kits .quiet[aria-pressed=true] { color:var(--bg); background:var(--mint); }
+#pregame-jerseys footer { display:flex; align-items:center; justify-content:space-between; gap:5px; }
+#pregame-jersey-status { color:#ffd05a; font-size:10px; }
+#pregame-jersey-start { flex:none; }
+
+#pregame-jersey-teams h3 { display:flex; align-items:center; justify-content:center; gap:4px; }
+#pregame-jersey-teams h3 .club-logo { width:23px; height:23px; flex:none; }
+.club-play-style { display:flex; flex-wrap:wrap; align-items:center; gap:2px 7px; font-size:9px; line-height:1.2; }
+.club-play-style > span:first-child { color:var(--mint); }
+.club-play-style > span:last-child { color:var(--signal); }
+#franchise-panel > .club-play-style { margin:4px 0; }
+
+.match-pick .club-play-style { justify-content:center; margin-top:4px; }
+.game-menu-details {
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr);
+ gap:1px 9px;
+ margin:4px 0;
+ padding:4px;
+ border:1px solid var(--line);
+ font-size:clamp(9px,1.55dvh,12px);
+ line-height:1.24;
+}
+.game-menu-details dt { color:var(--mint); }
+.game-menu-details dd { margin:0; }

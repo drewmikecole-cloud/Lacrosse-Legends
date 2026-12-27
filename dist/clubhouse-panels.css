@@ -1,0 +1,329 @@
+#office #desk-frame {
+  min-width:0;
+  margin-top:11px;
+  overflow:hidden;
+  background:var(--panel);
+}
+#office #desk {
+  display:grid;
+  min-width:0;
+  margin:0;
+}
+#office #desk > .card,
+#office #desk > .box-score,
+#office #desk > .grid {
+  width: 100%;
+}
+#office #desk > :is(.card,.box-score) { border-width:1px; }
+#office #desk > .grid > .card { min-width: 0; }
+#office .gameday-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#office .gameday-card .fixture { width: min(100%, 600px); }
+#office #desk > .box-score {
+  --sheet: var(--panel);
+  --sheet-line: var(--line);
+  color: var(--ink);
+}
+#office .box-score header,
+#office .box-score .sub-tables h3 {
+  background: var(--bg);
+  color: var(--mint);
+}
+#office .box-score header h2,
+#office .box-score header span { color: var(--mint); }
+#office .box-score .sub-tables section { background: var(--panel); border-color: var(--line); }
+#office .box-score .sub-tables th { background: var(--surface); color: var(--muted); }
+#office .box-score .sub-tables tbody tr {
+  background: var(--panel);
+  border-color: var(--line);
+}
+#office .box-score .sub-tables tbody tr:nth-child(even) { background: var(--surface); }
+#office .box-score .sub-tables td button:hover,
+#office .box-score .sub-tables td button:focus-visible { background: var(--line); }
+#office .box-score header select {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+#office .box-score .sub-tables td .agent-sign {
+  border-color: var(--line);
+  color: var(--mint);
+}
+#office .lobby-box-score,.agent-footer { min-width: 0; }
+#office .free-agents-sheet,#office .lobby-box-score {
+  display: flex;
+  flex-direction: column;
+}
+#office .free-agents-sheet .agent-footer,
+#office .lobby-box-score .sub-actions { margin-top: auto; }
+@media (orientation:landscape) and (max-height:560px) {
+  #office .tabs { align-self: stretch; }
+}
+
+#office .lobby-box-score > .roster-note { margin:2px 0; font-size:11px; }
+#office .lobby-box-score > .roster-note:empty { display:none; }
+@media (orientation:landscape) and (max-height:380px) {
+  #office .lobby-box-score,#office .free-agents-sheet { padding:4px; }
+  #office .lobby-box-score > .roster-note { margin:1px 0; line-height:1.15; }
+  #office .lobby-box-score .sub-tables { margin:2px 0; }
+  #office .lobby-box-score .sub-tables h3 { padding-block:2px; }
+  #office .lobby-box-score .sub-tables td button { min-height:13px; }
+  #office .lobby-box-score .sub-actions button { min-height:23px; }
+}
+
+@media (orientation:landscape) and (min-height:381px) and (max-height:440px) {
+  #office .lobby-box-score .sub-tables :is(th,td) { padding-block:0; }
+  #office .lobby-box-score .sub-tables td button { min-height:17px; }
+  #office .lobby-box-score .sub-actions button { min-height:27px; }
+}
+
+#office .tabs { grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); grid-template-columns:none; }
+#office .tabs button { overflow-wrap:normal; }
+#office .award-card select { min-height:28px; color:var(--ink); background:var(--surface); border:1px solid var(--line); padding:2px 5px; }
+@media(max-width:500px) { #office .tabs button { font-size:8px; padding-inline:1px; } }
+
+#office .lineup-editor { display:flex; flex-direction:column; }
+.lineup-slots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 7px; margin:5px 0; }
+.lineup-slots label { display:grid; grid-template-columns:minmax(46px,auto) minmax(0,1fr); align-items:center; gap:4px; }
+.lineup-slots label span { font-size:10px; color:var(--muted); }
+.lineup-slots select { width:100%; min-width:0; min-height:25px; padding:2px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:11px system-ui; }
+#office .lineup-editor .sub-actions { margin-top:auto; align-items:center; }
+.lineup-editor .sub-actions p { flex:1; margin:0; color:var(--muted); font-size:10px; }
+@media(max-width:450px) and (orientation:portrait) {
+ .lineup-slots label { grid-template-columns:1fr; gap:1px; }
+}
+
+
+#office .league-hub { display:grid; grid-template-rows:auto 1fr; min-width:0; }
+.league-hub > nav { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; margin-bottom:4px; }
+.league-hub > nav .quiet { min-height:28px; padding:3px; font:clamp(8px,1.5vw,11px) var(--pixel); }
+.league-hub > nav .quiet[aria-pressed=true] { color:var(--bg); background:var(--mint); }
+.league-content { display:grid; min-width:0; }
+.league-content .card { min-width:0; }
+
+@media (max-width:620px) and (orientation:portrait) {
+  #office .hero { block-size:114px; min-block-size:114px; }
+  #office #summary { margin-top:3px; }
+  #office .hero h1 { font-size:clamp(17px,5.6vw,27px); }
+  #office .hero-copy { padding:7px 9px; }
+  #office .lobby-box-score .sub-tables td button { min-height:16px; padding-block:0; }
+}
+@media (max-width:620px), (orientation:landscape) and (max-height:560px) {
+  #office .lobby-box-score .sub-actions { display:flex; flex-wrap:wrap; justify-content:end; gap:4px; }
+  #office .lobby-box-score .sub-actions button { padding-inline:5px; white-space:nowrap; }
+  #office .lobby-box-score > .roster-note { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+}
+@media (orientation:landscape) and (max-height:380px) {
+  #office .free-agents-sheet .sub-tables td .free-agent-name { min-height:16px; }
+  #office .free-agents-sheet .free-agent-name img { width:15px; height:15px; }
+  #office .free-agents-sheet header select { min-height:23px; font-size:11px; }
+}
+
+@media (orientation:landscape) and (max-height:560px) {
+  #office #desk-frame { margin-top:0; }
+}
+@media (max-width:620px) and (orientation:portrait) {
+  #office #desk-frame { margin-top:8px; }
+}
+
+#office .trade-sheet header select { min-width: 0; max-width: 65%; min-height: 26px; padding: 2px 5px; border: 1px solid var(--line); font: 12px system-ui; }
+#office .trade-sheet .sub-tables { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#office .trade-sheet .sub-tables th:first-child { width: 49%; }
+#office .trade-sheet .sub-tables th:last-child { width: 25%; }
+#office .trade-sheet .sub-tables td:last-child { white-space: nowrap; }
+#office .trade-sheet .sub-tables .sub-selected { outline: 1px solid var(--mint); outline-offset: -1px; }
+#office .trade-sheet .sub-selected td:first-child button { color: var(--mint); }
+#office .coach-rankings { display:grid; align-content:center; gap:4px; }
+.coach-rankings h2,.coach-rankings footer .roster-note,.coach-rankings .lobby-pager { margin:0; }
+.coach-rank-controls,.coach-rank-controls nav,.coach-rankings footer { display:flex; align-items:center; flex-wrap:wrap; gap:3px 6px; }
+.coach-rankings footer { justify-content:space-between; }
+.coach-rankings footer a { color:var(--mint); white-space:nowrap; }
+.coach-rank-controls button { min-height:24px; padding:2px 4px; font-size:clamp(8px,1.5vw,11px); }
+.coach-rank-controls button[aria-pressed=true],.coach-rankings .mine { color:var(--mint); }
+#office .coach-rankings .rows { margin:0; table-layout:fixed; }
+.coach-rank-number { width:5%; }
+.coach-rank-name { width:26%; }
+.coach-rank-record { width:13%; }
+.coach-rank-count { width:7%; }
+.coach-rank-percent { width:9%; }
+@media (max-width:750px) {
+ #office .coach-rankings .rows :is(th,td) { padding-inline:2px; }
+ #office .coach-rankings .rows thead th { white-space:normal; }
+ #office .coach-rankings .rows tbody th { overflow-wrap:anywhere; }
+}
+.coach-rankings .rows :is(th,td) { padding:2px 4px; font-size:clamp(8px,1.45vw,12px); text-align:right; white-space:nowrap; }
+.coach-rankings .rows :nth-child(2) { text-align:left; white-space:normal; }
+.coach-rankings .rows small { color:var(--muted); font-size:.85em; }
+.coach-rankings footer .roster-note { font-size:9px; }
+@media (orientation:landscape) and (max-height:340px) {
+ #office .coach-rankings { padding:4px; }
+ #app-viewport .coach-rankings .coach-rank-controls button { block-size:22px; min-block-size:22px; }
+ #office .coach-rankings .rows :is(th,td) { padding-block:1px; }
+}
+#office .college-world { display:grid; align-content:center; gap:4px; }
+#office .college-world .lobby-card-header h2 { font-size:clamp(13px,2.4vw,22px); }
+#office .college-world .lobby-card-header { min-height:0; padding:2px 4px; }
+.college-world-tools select { max-width:100%; font-size:10px; }
+.college-world h2,.college-world .roster-note,.college-world .lobby-pager,.college-world .rows { margin:0; }
+.college-world-tools,.college-world-status { display:flex; align-items:center; flex-wrap:wrap; gap:3px 6px; }
+.college-world-status { justify-content:space-between; }
+.college-world-tools button,.college-world-tools .game-picker,.college-world .rows button { min-height:23px; padding:2px 4px; font-size:clamp(8px,1.5vw,11px); }
+.college-world-tools [aria-pressed=true] { border-color:var(--mint); color:var(--mint); }
+.college-world .rows th[scope=row] { font-weight:normal; }
+.college-world .rows :is(th,td) { padding:2px 4px; font-size:clamp(8px,1.5vw,12px); }
+.college-world .rows .club-logo { width:18px; height:18px; }
+.college-world-status .roster-note { font-size:clamp(9px,1.55vw,12px); }
+@media (max-height:305px) and (orientation:landscape) {
+ #office .college-world { padding:3px; gap:2px; }
+ #office .college-world .rows :is(th,td) { padding-block:1px; font-size:9px; }
+ #app-viewport #office .college-world :is(.college-world-tools,.rows,.lobby-pager) button { min-height:20px; padding:1px 4px; }
+ .college-world .rows .club-logo { width:14px; height:14px; }
+ #office .college-world .roster-note { margin-block:0; }
+}
+.roster-trade-nav,.block-sheet header nav { display:flex; gap:3px; }
+.roster-trade-nav button,.trade-sheet header .trade-block-link { min-height:23px; padding:2px 5px; font-size:clamp(8px,1.5vw,11px); white-space:nowrap; }
+@media (orientation:landscape) {
+ #office .player-profile .profile-switch:has([data-block-player]) { grid-template-columns:repeat(6,minmax(0,1fr)); }
+}
+.block-sheet header nav button { min-height:24px; padding:2px 5px; font-size:clamp(8px,1.5vw,11px); white-space:nowrap; }
+.block-sheet header nav [aria-pressed=true] { border-color:var(--mint); color:var(--mint); }
+.block-sheet .block-highlight { margin:4px 2px; }
+.block-sheet .sub-tables :is(th,td):first-child { width:30%; }
+.block-sheet .sub-tables :is(th,td):nth-child(2) { width:23%; text-align:left; }
+.block-sheet .sub-tables :is(th,td):last-child { width:16%; }
+.block-sheet .sub-tables td .club-logo { width:17px; height:17px; margin-inline-end:3px; vertical-align:middle; }
+.block-sheet .agent-footer .lobby-pager { margin:0; flex:none; }
+.block-sheet.block-offers .sub-tables :is(th,td):nth-child(2) { width:37%; }
+.block-sheet.block-offers .sub-tables :is(th,td):last-child { width:23%; }
+@media (max-width:510px) and (orientation:portrait) {
+ .block-sheet .sub-tables td .club-logo { display:none; }
+ .block-sheet.block-offers .sub-tables :is(th,td):last-child { width:25%; }
+}
+.trade-sheet h3 { display: flex; align-items: center; justify-content: space-between; }
+.trade-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; min-height: 23px; padding: 2px 4px; font-size: 10px; }
+.trade-picks .quiet { max-width: 100%; min-height: 19px; padding: 1px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; }
+.trade-cap { margin: 3px 4px; font-size: 10px; }
+#office .trade-sheet .sub-actions { display: flex; align-items: center; justify-content: end; gap: 5px; }
+.trade-sheet .sub-actions p { flex: 1; margin: 0; font-size: 11px; }
+@media (orientation: portrait) and (max-width: 460px) {
+ #office .trade-sheet .sub-tables { grid-template-columns: 1fr; }
+}
+
+#office .trade-sheet header select { min-height:34px; }
+#office .trade-sheet .sub-tables [data-trade-pick] { min-height:31px; padding-inline:5px; }
+#office .trade-sheet .sub-pages button { min-height:31px; padding-inline:8px; }
+#office .trade-sheet .trade-picks .quiet { min-height:28px; padding-inline:6px; }
+#office .trade-sheet .sub-actions button { min-height:37px; padding-inline:10px; }
+
+#office .season-recap {
+  display:grid;
+  align-content:start;
+  gap:10px;
+  background:radial-gradient(ellipse at 52% 14%,var(--surface),var(--panel) 72%);
+}
+.season-recap .lobby-card-header { flex-wrap:wrap; }
+.season-recap .lobby-card-header h2 { font-size:clamp(14px,2.6vw,24px); }
+.season-recap h3 {
+  margin:0 0 5px;
+  color:var(--mint);
+  font:11px/1.35 var(--pixel);
+}
+.recap-final h3 { display:flex; align-items:center; justify-content:space-between; gap:3px; }
+.recap-final h3 .history-bracket-link { min-height:21px; padding:2px 4px; font:clamp(8px,1.5vw,11px) var(--pixel); white-space:nowrap; }
+.recap-final h3 span { color:var(--muted); }
+.recap-matchup { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+:is(#office,.career-desk) .recap-team {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  min-height:86px;
+  padding:6px 10px;
+  border:1px solid var(--line);
+  background:linear-gradient(130deg,color-mix(in srgb,var(--recap-team) 32%,var(--surface)),var(--panel) 82%);
+  color:var(--ink);
+  text-align:left;
+  box-shadow:inset 0 -3px var(--shade,var(--bg));
+}
+:is(#office,.career-desk) .recap-winner {
+  border-color:var(--signal);
+  background:linear-gradient(230deg,color-mix(in srgb,var(--recap-team) 32%,var(--surface)),var(--panel) 82%);
+}
+#office button.recap-team:hover { border-color:var(--mint); }
+.recap-winner .recap-crest { grid-column:3; grid-row:1; }
+.recap-winner .recap-team-name { grid-column:2; grid-row:1; text-align:right; }
+.recap-winner .recap-score { grid-column:1; grid-row:1; color:var(--signal); }
+.recap-crest {
+  display:grid;
+  place-items:center;
+  background:var(--shade,var(--bg));
+  padding:4px;
+}
+.recap-crest .club-logo { width:58px; height:54px; }
+.recap-team-name { min-width:0; overflow-wrap:anywhere; font:clamp(9px,1.6vw,14px)/1.3 var(--pixel); }
+.recap-score { font:clamp(21px,5vw,45px)/1 var(--score); }
+.recap-champion {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:5px;
+  padding:5px 8px;
+  color:var(--signal);
+  background:var(--surface);
+  border-left:2px solid var(--signal);
+  font:10px/1.35 var(--pixel);
+}
+.recap-champion strong { color:var(--ink); }
+.recap-pending { margin:0; background:var(--surface); padding:9px; font-size:12px; }
+.recap-award-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.recap-award-list li {
+  display:grid;
+  grid-template-columns:14px minmax(0,1fr);
+  align-items:center;
+  gap:5px;
+  padding:4px 6px;
+  background:var(--surface);
+  border-left:1px solid var(--team-edge,var(--line));
+}
+.recap-award-recipient { display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 5px; font:11px/1.2 var(--pixel); }
+#office .recap-award-recipient .award-winner { padding:0; text-align:left; }
+.recap-award-label { display:block; color:var(--muted); font:10px/1.25 var(--pixel); overflow-wrap:anywhere; }
+.recap-award-team { color:var(--muted); font-size:8px; }
+@media (max-width:620px), (orientation:landscape) and (max-height:560px) {
+  #office .season-recap { gap:5px; padding:6px 8px; }
+  #office .recap-team { min-height:52px; padding:3px 5px; gap:4px; }
+  .recap-crest .club-logo { width:37px; height:36px; }
+  .recap-crest { padding:2px; }
+  .recap-champion { padding:2px 5px; margin-top:3px; }
+  .season-recap h3 { margin-bottom:3px; }
+  .recap-award-list { gap:3px; }
+  .recap-award-list li { padding:2px 3px; gap:3px; }
+  .recap-award-recipient { font-size:10px; }
+  .recap-award-label { font-size:9px; }
+  #office .season-recap .lobby-pager { margin-top:2px; }
+}
+
+@media (orientation:landscape) and (max-height:450px) and (min-width:660px) {
+  .recap-award-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .recap-award-list li { min-height:26px; }
+}
+
+#office .trade-sheet .roster-position-tabs{padding-inline:3px}
+#office .trade-sheet .roster-position-tabs .quiet{font-size:clamp(8px,1.15vw,10px)}
+@media (orientation:landscape) and (max-height:360px){
+ #office .trade-sheet .roster-position-tabs{gap:2px}
+ #office .trade-sheet .roster-position-tabs .quiet{min-height:22px;font-size:clamp(7px,1.05vw,9px)}
+}

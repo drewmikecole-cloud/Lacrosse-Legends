@@ -1,0 +1,83 @@
+.hall-history-actions,.hall-player-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+}
+#office .hall-history-actions .quiet,#office .hall-card header .quiet { min-height:26px; padding:3px 7px; font-size:10px; }
+#office .player-profile .profile-switch { flex-wrap:wrap; }
+#office .player-profile .hall-toggle { color:var(--signal); border-color:var(--team-edge,var(--line)); }
+#office .player-profile .hall-toggle[aria-pressed=true] { color:var(--shade,var(--bg)); background:var(--signal); }
+
+#office .hall-card {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:5px;
+  background:radial-gradient(ellipse at 50% 5%,var(--team-wash,var(--surface)),var(--panel) 75%);
+}
+.hall-card header h2 { margin:0; color:var(--signal); }
+.hall-card header p { margin:2px 0 0; color:var(--muted); font-size:10px; }
+.hall-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:min(100%,650px);
+  margin:auto;
+  gap:6px;
+}
+#office .hall-player {
+  display:grid;
+  min-width:0;
+  grid-template-columns:minmax(0,1fr);
+  gap:2px;
+  padding:4px 6px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--team-edge,var(--line));
+  box-shadow:inset 0 -2px var(--shade,var(--bg));
+  text-align:left;
+  line-height:1.1;
+}
+#office .hall-player:hover,#office .hall-player:focus-visible { border-color:var(--signal); background:var(--team-wash,var(--surface)); }
+.hall-player-top { font-size:9px; color:var(--signal); }
+.hall-art {
+  display:flex;
+  align-items:center;
+  justify-content:space-evenly;
+  background:repeating-linear-gradient(133deg,var(--team-wash,var(--surface)) 0 10px,var(--panel) 10px 20px);
+  height:38px;
+  overflow:hidden;
+}
+.hall-art > img { width:42px; height:42px; image-rendering:pixelated; }
+.hall-art .club-logo { width:24px; height:24px; flex:0 0 24px; }
+.hall-player strong,.hall-club { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.hall-player strong { font-size:clamp(9px,1.6vw,14px); }
+.hall-club { font-size:9px; color:var(--muted); }
+.hall-medals { display:flex; align-items:center; gap:4px; min-height:12px; font-size:9px; }
+.hall-medal { display:inline-flex; align-items:center; gap:1px; color:var(--signal); }
+.hall-medal .award-icon { margin:0; }
+.hall-no-awards,.hall-empty,.hall-status { color:var(--muted); }
+.hall-empty { margin:auto; text-align:center; }
+.hall-status { margin:0; font-size:11px; }
+
+@media (orientation:landscape) and (max-height:450px) {
+  #office .hall-card { padding:6px 8px; }
+  #office .hall-card .hall-player {
+    position:relative;
+    padding:5px 5px 5px 52px;
+  }
+  .hall-card .hall-art {
+    position:absolute;
+    inset:4px auto 4px 4px;
+    width:43px;
+    height:auto;
+  }
+  .hall-card .hall-art .club-logo {
+    position:absolute;
+    right:1px;
+    bottom:2px;
+    width:14px;
+    height:14px;
+  }
+  #office .hall-card .lobby-pager { margin-top:1px; }
+}

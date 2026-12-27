@@ -1,0 +1,255 @@
+
+:is(#office #desk,.career-desk) .gameday-matchup { grid-template-rows:auto minmax(0,1fr) auto auto; }
+#office #desk .gameday-playoffs { grid-template-rows:auto minmax(min-content,1fr) auto auto auto; }
+.gameday-preparation {
+ display:flex;
+ align-items:center;
+ gap:5px 9px;
+ min-width:0;
+ padding:3px 8px;
+ background:#172f40;
+ color:var(--muted);
+ font:clamp(8px,1.5vw,12px)/1.2 var(--pixel);
+}
+.gameday-preparation button { margin-left:auto; }
+.readiness-badge {
+ display:inline-flex;
+ padding:4px 6px;
+ white-space:nowrap;
+ background:#1c3444;
+ border:1px solid #81a9ba;
+ color:#d4eaf0;
+ font:clamp(9px,1.7vw,13px)/1 var(--pixel);
+}
+.readiness-badge[data-ready=true] { color:#aff6bc; border-color:#6acc96; background:#1e4337; }
+:is(#office,.career-desk) :is(.gameday-preparation,.prep-card,.press-room) .quiet { min-height:29px; padding:3px 7px; font-size:clamp(9px,1.5vw,12px); }
+:is(#office,.career-desk) :is(.prep-card,.press-room) {
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ background:radial-gradient(ellipse at top,#25465a,var(--panel) 75%);
+}
+:is(#office,.career-desk) :is(.prep-card,.press-room) h2 { margin-right:auto; font-size:clamp(13px,2.7vw,24px); }
+.prep-grid {
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:7px;
+ flex:1;
+}
+.prep-grid > section,.press-room-grid > section {
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+ min-width:0;
+ padding:7px;
+ background:#142938;
+ border:1px solid #4b6c82;
+}
+.prep-grid h3 {
+ display:flex;
+ align-items:baseline;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:5px;
+ margin:0;
+ font:clamp(10px,2vw,14px)/1.3 var(--pixel);
+}
+.prep-grid h3 span { color:var(--mint); font-size:9px; }
+:is(#office,.career-desk) .prep-card :is(.prep-impact,.prep-grid p) {
+ margin:0;
+ font:clamp(10px,1.7vw,13px)/1.22 system-ui,sans-serif;
+}
+:is(#office,.career-desk) .prep-card .lobby-card-header { margin:0; }
+.prep-card .prep-grid > section { align-content:start; }
+.prep-card .prep-film-team { display:grid; grid-template-columns:auto minmax(0,1fr) auto; }
+.prep-card .prep-film-team strong { min-width:0; overflow-wrap:anywhere; font:600 clamp(10px,1.7vw,13px)/1.12 system-ui,sans-serif; }
+.prep-card .film-inline-report p { margin-top:3px; }
+.prep-buttons { display:flex; flex-wrap:wrap; gap:4px; margin-top:auto; }
+.prep-film-team { display:flex; align-items:center; gap:4px; flex-wrap:wrap; font-size:clamp(10px,1.7vw,13px); }
+.prep-film-team .club-logo { width:24px; height:24px; }
+.prep-film-team span:not(.club-logo) { color:var(--muted); }
+.drill-choices {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:6px;
+ flex:1;
+}
+#office .drill-choice {
+ display:grid;
+ align-content:center;
+ gap:5px;
+ min-height:44px;
+ text-align:left;
+ color:#edfaff;
+ border-color:#527d95;
+ background:#17364a;
+}
+.drill-choice strong { color:#beecff; }
+.drill-choice span { font-size:.92em; line-height:1.35; }
+:is(#office,.career-desk) .press-room {
+ background:#11263e;
+ border-color:#4381ad;
+ box-shadow:inset 0 0 0 2px #091b2e;
+}
+.press-room .lobby-card-header {
+ padding:3px 5px;
+ background:#091b2e;
+ border-bottom:2px solid #4f91bb;
+}
+.press-room-grid {
+ display:grid;
+ grid-template-columns:minmax(100px,.62fr) minmax(0,1.38fr);
+ flex:1;
+ gap:7px;
+ min-height:0;
+}
+.press-podium {
+ position:relative;
+ isolation:isolate;
+ display:grid;
+ align-content:end;
+ justify-items:center;
+ min-width:0;
+ min-height:114px;
+ overflow:hidden;
+ border:1px solid #5386ac;
+ background:#1a4462;
+}
+.press-backdrop {
+ position:absolute;
+ inset:0 0 10%;
+ z-index:-1;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ grid-template-rows:repeat(3,1fr);
+ place-items:center;
+ background:repeating-conic-gradient(#133954 0% 25%,#1c4763 0% 50%) 50% / 40px 34px;
+}
+.press-backdrop .club-logo { width:clamp(17px,3.1vw,34px); height:clamp(17px,3.1vw,34px); opacity:.67; }
+.press-portrait {
+ display:grid;
+ justify-items:center;
+ gap:2px;
+ width:100%;
+}
+.press-portrait :is(.coach-portrait,.career-avatar) {
+ width:clamp(50px,12vw,115px);
+ height:auto;
+ max-height:25dvh;
+ background:transparent;
+ border:0;
+ object-fit:contain;
+ image-rendering:pixelated;
+ filter:drop-shadow(3px 3px 0 #0d253a);
+}
+.press-portrait > div {
+ z-index:1;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ width:100%;
+ padding:3px;
+ background:#0e2a3e;
+ border-block:2px solid #75acc7;
+ font:clamp(9px,1.6vw,14px)/1.2 var(--pixel);
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+.press-portrait .club-logo { width:19px; height:19px; flex:none; }
+.press-table {
+ position:relative;
+ width:100%;
+ height:clamp(19px,6dvh,49px);
+ background:repeating-linear-gradient(90deg,#101c32 0 8px,#203752 8px 11px,#182a44 11px 16px);
+ border-top:3px solid #4f6b89;
+}
+.press-mic {
+ position:absolute;
+ right:13%;
+ z-index:2;
+ bottom:calc(100% + 28px);
+ width:15px;
+ height:4px;
+ background:#0a1320;
+ box-shadow:0 -2px #6a8ba4;
+}
+.press-mic::after { content:''; position:absolute; right:3px; top:3px; width:3px; height:14px; background:#0a1320; }
+.press-room-grid > section { background:#12304a; border-color:#5085aa; }
+.press-meta,.press-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; font:clamp(9px,1.15vw,12px)/1.25 var(--pixel); }
+.press-progress { display:inline-flex; gap:3px; margin-inline-start:3px; }
+.press-progress i { width:5px; height:5px; background:#48647b; }
+.press-progress i[data-current=true] { background:#8cddff; }
+.press-progress i[data-complete=true] { background:#a5f7bf; }
+.press-bubble { padding:4px 6px; background:#0c2438; border-left:2px solid #65b7e5; }
+.press-bubble strong { color:#aadaf6; font:clamp(9px,1.3vw,12px)/1.2 var(--pixel); }
+#press-question,#press-response { margin:3px 0 0; color:#f3fbff; font:clamp(10px,1.5vw,15px)/1.35 var(--pixel); }
+.press-reply { border-left-color:#8edcb1; }
+.press-answers { display:grid; gap:3px; }
+.press-answers button { text-align:left; line-height:1.3; }
+.press-footer { margin-top:auto; color:#afe8c6; }
+.press-footer button { margin-inline-start:auto; }
+@media (max-width:420px) and (orientation:portrait) {
+ .press-room-grid { grid-template-columns:minmax(78px,.62fr) minmax(0,1.38fr); gap:4px; }
+ .press-room-grid > section { padding:4px; }
+ .press-meta { align-items:flex-start; }
+}
+@media (max-width:620px) and (orientation:portrait) {
+ .prep-grid { grid-template-columns:1fr; gap:4px; flex:none; }
+ .prep-grid > section { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 5px; padding:4px; }
+ .prep-grid h3 { grid-column:1; flex-wrap:nowrap; }
+ .prep-grid h3 span { margin-left:auto; }
+ .prep-grid :is(p,.film-inline-report) { grid-column:1; }
+ .prep-grid .prep-buttons { grid-area:1/2/3/3; align-self:center; margin:0; justify-content:end; }
+ .prep-card .prep-buttons button { min-width:0; }
+}
+@media (orientation:landscape) and (max-height:420px), (orientation:portrait) and (max-height:580px) {
+ :is(#office #desk,.career-desk) .prep-card { padding:5px; gap:4px; }
+ :is(#office,.career-desk) .prep-card .lobby-card-header { gap:3px; padding:2px 4px; }
+ :is(#office,.career-desk) .prep-card .quiet { min-height:24px; padding:2px 4px; font-size:clamp(8px,1.35vw,10px); }
+ :is(#office,.career-desk) .prep-card .readiness-badge { padding:3px 4px; font-size:9px; }
+ .prep-card .prep-grid { gap:4px; }
+ .prep-card .prep-grid > section { padding:3px; gap:3px; }
+ .prep-card .prep-buttons { flex-wrap:nowrap; gap:3px; }
+ :is(#office,.career-desk) .prep-card .prep-buttons button { white-space:nowrap; min-width:0; padding-inline:3px; }
+ .prep-card .prep-grid h3 { gap:1px 4px; font-size:clamp(9px,1.65vw,12px); }
+ .prep-card .prep-grid h3 span { font-size:8px; }
+ :is(#office,.career-desk) .prep-card :is(.prep-impact,.prep-grid p) { font-size:9px; line-height:1.18; }
+ .prep-card .prep-film-team .club-logo { width:16px; height:16px; }
+ .prep-card .prep-film-team > span:last-child { font-size:9px; }
+ .career-clubhouse:has(.prep-card) .career-player .hero-copy { padding-block:4px; }
+}
+@media (orientation:landscape) and (max-height:260px) {
+ :is(#office #desk,.career-desk) .prep-card { padding:3px; gap:2px; }
+ #app-viewport .prep-card .lobby-card-header .quiet { block-size:22px; min-block-size:22px; }
+ #app-viewport .prep-card .lobby-card-header { padding-block:0; }
+ :is(#office,.career-desk) .prep-card :is(.prep-impact,.prep-grid p) { font-size:8px; line-height:1.1; }
+ .prep-card .prep-grid { grid-template-columns:1fr; gap:2px; }
+ .prep-card .prep-grid > section {
+  display:grid;
+  grid-template-columns:minmax(71px,1fr) minmax(0,1.7fr) auto;
+  align-items:center;
+  align-content:center;
+  gap:3px;
+  padding:2px 3px;
+ }
+ .prep-card .prep-grid h3 { display:block; }
+ .prep-card .prep-grid h3 span { display:block; }
+ .prep-card .prep-buttons { min-width:88px; justify-content:end; margin:0; }
+ .prep-card .prep-film-team strong,.prep-card .film-inline-report p { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+ .prep-card .prep-film-team strong { font-size:9px; }
+ .prep-card .film-inline-report { min-width:0; }
+}
+@media (orientation:portrait) and (max-height:580px) {
+ .career-clubhouse:has(.prep-card) .career-player { min-height:80px; margin-top:3px; }
+ .career-clubhouse:has(.prep-card) .career-player-name { font-size:16px; }
+ .prep-card .prep-grid .prep-buttons { flex-wrap:nowrap; }
+}
+
+@media (orientation:landscape) and (max-height:440px) {
+ .career-desk .matchup-identity .club-logo { width:clamp(35px,14dvh,72px); height:clamp(35px,14dvh,72px); }
+ .career-desk .gameday-preparation { padding-block:2px; }
+}
+
+.career-desk .press-portrait [data-career-face] { width:clamp(58px,14vw,116px); }
+.career-desk .press-room-grid > section { display:flex; flex-direction:column; gap:4px; }
